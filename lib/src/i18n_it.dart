@@ -1766,4 +1766,35 @@ const Map<String, String> it = {
       'MyWhoosh accetta un solo accesso alla volta e il tuo account è già aperto su un altro dispositivo (l’app MyWhoosh). Due soluzioni:\n• «Usa il sito MyWhoosh» qui sotto: accedi dal sito, senza chiudere l’app.\n• Oppure nell’app MyWhoosh esci (Menu › Esci), collega ShiftLink qui, poi accedi di nuovo all’app.',
   'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.':
       'MyWhoosh: se il tuo account è già aperto nell’app MyWhoosh, ShiftLink prova un altro accesso o passa dal sito MyWhoosh senza chiudere l’app.',
+  'Comme mon vélo':
+      'Come la mia bici',
+  'Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.':
+      'La tua guarnitura e la tua cassetta: un rapporto per pignone, come su strada.',
+  'Le nombre de dents est écrit sur le pédalier et sur la cassette.':
+      'Il numero di denti è scritto sulla guarnitura e sulla cassetta.',
+  'Pédalier':
+      'Guarnitura',
+  '{0} (mono-plateau)':
+      '{0} (monocorona)',
+  'Cassette':
+      'Cassetta',
+  '{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.':
+      '{0} rapporti per corona. «Cambia corona» passa dalla {1} alla {2}.',
+  '{0} vitesses, une par pignon.':
+      '{0} rapporti, uno per pignone.',
+  'Choisir {0} × {1}':
+      'Scegli {0} × {1}',
+  '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '{0} non risponde: probabilmente è collegato a un\'altra app o a un altro dispositivo. Liberalo, ShiftLink riprova ogni 30 s.',
+  '{0} ne répond pas':
+      '{0} non risponde',
+  'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      'Probabilmente è collegato a un\'altra app o a un altro dispositivo. Liberalo, ShiftLink riprova ogni 30 s.',
+  'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
+      'Rapporti «Come la mia bici»: scegli guarnitura e cassetta (Shimano, SRAM, Campagnolo). Un rapporto per pignone, con la doppia corona pronta.',
+  'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).':
+      'Modalità ERG di Zwift, MyWhoosh o un’altra app collegata tramite ShiftLink: + e − del controller ora alzano o abbassano i watt obiettivo (passi da 10 W, regolabili in Rapporti).',
+  'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
+      'Rullo occupato da un\'altra app: dopo 3 tentativi ShiftLink te lo dice e riprova ogni 30 s invece di 5 s.',
+  '{0} {1} v': '{0} {1} v',
 };

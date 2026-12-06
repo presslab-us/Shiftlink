@@ -1752,4 +1752,35 @@ const Map<String, String> nl = {
       'MyWhoosh staat maar één login tegelijk toe en je account is al open op een ander apparaat (de MyWhoosh-app). Twee oplossingen:\n• „Via de MyWhoosh-website” hieronder: je logt in op de website, zonder de app te sluiten.\n• Of log uit in de MyWhoosh-app (Menu › Uitloggen), verbind ShiftLink hier en log daarna weer in in de app.',
   'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.':
       'MyWhoosh: als je account al open is in de MyWhoosh-app, probeert ShiftLink een andere login of gaat het via de MyWhoosh-website zonder de app te sluiten.',
+  'Comme mon vélo':
+      'Zoals mijn fiets',
+  'Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.':
+      'Je crankstel en cassette: één versnelling per tandwiel, net als op de weg.',
+  'Le nombre de dents est écrit sur le pédalier et sur la cassette.':
+      'Het aantal tanden staat op het crankstel en op de cassette.',
+  'Pédalier':
+      'Crankstel',
+  '{0} (mono-plateau)':
+      '{0} (1×)',
+  'Cassette':
+      'Cassette',
+  '{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.':
+      '{0} versnellingen per kettingblad. „Kettingblad wisselen” schakelt van {1} naar {2}.',
+  '{0} vitesses, une par pignon.':
+      '{0} versnellingen, één per tandwiel.',
+  'Choisir {0} × {1}':
+      '{0} × {1} kiezen',
+  '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '{0} reageert niet: hij is waarschijnlijk verbonden met een andere app of een ander apparaat. Maak hem vrij, ShiftLink probeert het elke 30 s opnieuw.',
+  '{0} ne répond pas':
+      '{0} reageert niet',
+  'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      'Hij is waarschijnlijk verbonden met een andere app of een ander apparaat. Maak hem vrij, ShiftLink probeert het elke 30 s opnieuw.',
+  'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
+      'Versnellingen „Zoals mijn fiets”: kies je crankstel en cassette (Shimano, SRAM, Campagnolo). Eén versnelling per tandwiel, met het dubbele kettingblad klaar.',
+  'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).':
+      'ERG-modus van Zwift, MyWhoosh of een andere app via ShiftLink: + en − op de controller verhogen of verlagen nu het doelvermogen (stappen van 10 W, instelbaar bij Versnellingen).',
+  'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
+      'Fietstrainer bezet door een andere app: na 3 pogingen meldt ShiftLink het en probeert het elke 30 s in plaats van 5 s.',
+  '{0} {1} v': '{0} {1}-speed',
 };

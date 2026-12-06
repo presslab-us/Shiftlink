@@ -65,6 +65,25 @@ class _ShiftingPageState extends State<ShiftingPage> {
     ],
   );
 
+  /// « 50/34 × 11-34 (Shimano 12 v) », ou ce que fait le choix.
+  String _bikeSummary() {
+    final mine = myBikeOf(c);
+    if (mine == null) return tr('Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.');
+    final (crank, cassette) = mine;
+    return '${crank.label} × ${cassette.range} (${cassette.title})';
+  }
+
+  Future<void> _pickBike() async {
+    final picked = await showModalBottomSheet<(Crankset, Cassette)>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => MyBikeSheet(initial: myBikeOf(c)),
+    );
+    if (picked == null || !mounted) return;
+    await _set(ShiftingConfig.fromBike(picked.$1, picked.$2, c));
+  }
+
   static Map<String, String> get _presetHelp => {
     'classic': tr('Polyvalent : des écarts réguliers, du très facile au très dur.'),
     'road12': tr('Comme un vélo de route récent, avec un petit plateau pour les cols.'),
@@ -195,6 +214,8 @@ class _ShiftingPageState extends State<ShiftingPage> {
                     smallRing: c.smallRing > 0 ? c.smallRing : 34,
                   ),
                 );
+              } else if (id == myBikePresetId) {
+                _pickBike();
               } else if (gearPresets.where((p) => p.id == id).firstOrNull case final p?) {
                 _set(ShiftingConfig.fromPreset(p, c));
               }
@@ -208,6 +229,15 @@ class _ShiftingPageState extends State<ShiftingPage> {
                     title: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                     subtitle: Text(_presetHelp[p.id] ?? ''),
                   ),
+                RadioListTile<String>(
+                  value: myBikePresetId,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tr('Comme mon vélo'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                  subtitle: Text(_bikeSummary()),
+                  secondary: c.presetId == myBikePresetId && !c.custom
+                      ? IconButton(tooltip: tr('Changer'), icon: const Icon(Icons.edit_rounded), onPressed: _pickBike)
+                      : null,
+                ),
                 RadioListTile<String>(
                   value: 'custom',
                   contentPadding: EdgeInsets.zero,
@@ -235,7 +265,7 @@ class _ShiftingPageState extends State<ShiftingPage> {
             if (c.doubleRing)
               _stepper(tr('Petit plateau'), c.smallRing, 20, c.ring - 1, (v) => _set(c.copyWith(smallRing: v))),
           ],
-          if (!c.custom && (preset?.smallRing ?? 0) > 0) ...[
+          if (!c.custom && ((preset?.smallRing ?? 0) > 0 || (c.presetId == myBikePresetId && c.smallRing > 0))) ...[
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(tr('Double plateau')),
@@ -706,6 +736,102 @@ class _ModeCards extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Choix du pédalier et de la cassette de ton vrai vélo.
+class MyBikeSheet extends StatefulWidget {
+  final (Crankset, Cassette)? initial;
+  const MyBikeSheet({super.key, this.initial});
+
+  @override
+  State<MyBikeSheet> createState() => _MyBikeSheetState();
+}
+
+class _MyBikeSheetState extends State<MyBikeSheet> {
+  late Crankset crank = widget.initial?.$1 ?? cranksets.firstWhere((k) => k.id == '50_34');
+  late Cassette cassette = widget.initial?.$2 ?? cassettes.firstWhere((k) => k.id == 'sh11_1128');
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final brands = <String>[];
+    for (final k in cassettes) {
+      if (!brands.contains(k.title)) brands.add(k.title);
+    }
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(tr('Comme mon vélo'), style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(
+                tr('Le nombre de dents est écrit sur le pédalier et sur la cassette.'),
+                style: TextStyle(color: cs.onSurfaceVariant),
+              ),
+              const SizedBox(height: 16),
+              Text(tr('Pédalier'), style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final k in cranksets)
+                    ChoiceChip(
+                      label: Text(k.isDouble ? k.label : tr('{0} (mono-plateau)', [k.label])),
+                      selected: k == crank,
+                      onSelected: (_) => setState(() => crank = k),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(tr('Cassette'), style: Theme.of(context).textTheme.titleMedium),
+              for (final b in brands) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 10, bottom: 6),
+                  child: Text(
+                    b,
+                    style: TextStyle(color: cs.onSurfaceVariant, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final k in cassettes.where((k) => k.title == b))
+                      ChoiceChip(
+                        label: Text(k.range),
+                        selected: k == cassette,
+                        onSelected: (_) => setState(() => cassette = k),
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 16),
+              Text(
+                crank.isDouble
+                    ? tr('{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.', [
+                        cassette.teeth.length,
+                        crank.big,
+                        crank.small,
+                      ])
+                    : tr('{0} vitesses, une par pignon.', [cassette.teeth.length]),
+                style: TextStyle(color: cs.onSurfaceVariant),
+              ),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, (crank, cassette)),
+                child: Text(tr('Choisir {0} × {1}', [crank.label, cassette.range])),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -2415,8 +2415,21 @@ class AppState extends ChangeNotifier {
       Transport.keyboard => sameDevice ? _tapAction(a, phase) : _keyAction(a, phase),
       Transport.proxy => false,
     };
-    if (!sent && !end) log('« ${a.label} » non envoyé à ${target.label}');
+    if (!sent && !end) log(unsentReason(a));
     return sent;
+  }
+
+  /// Ligne du journal quand une action n'a pas pu partir vers l'appli.
+  String unsentReason(ShiftAction a) {
+    if (target.transport == Transport.keyboard && !sameDevice) {
+      if (_keyPreset.keys[a] == null) {
+        return '« ${a.label} » : pas de touche pour cette action avec ${target.label}. Choisis-en une dans les touches du clavier, si l’appli en a une.';
+      }
+      if (keyboard.connectedHost.value == null) {
+        return '« ${a.label} » non envoyé : le clavier Bluetooth ShiftLink n’est pas relié à l’appareil de ${target.label}';
+      }
+    }
+    return '« ${a.label} » non envoyé à ${target.label}';
   }
 
   bool _tapAction(ShiftAction a, Phase phase) {
@@ -2551,7 +2564,9 @@ class AppState extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (proxy.ergAlone) {
+    // ERG d'une appli branchée sur le trainer virtuel ShiftLink : les vitesses n'y
+    // changeraient rien non plus, + et − décalent donc la cible de l'appli.
+    if (proxy.ergAlone || (target.transport == Transport.proxy && proxy.ergThrough)) {
       final ok = proxy.ergAdjust(delta * ergButtonStep);
       _feedback(ok);
       shifts++;
@@ -2717,6 +2732,7 @@ class AppState extends ChangeNotifier {
     taps.revision,
     taps.calibrating,
     proxy.trainer.state,
+    proxy.trainer.unreachable,
     proxy.server.client,
     proxy.ble.client,
     proxy.gear,

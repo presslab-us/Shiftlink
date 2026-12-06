@@ -7,20 +7,76 @@ import '../net/update_check.dart';
 /// Nouveautés par version, la plus récente en premier.
 List<(String, List<(IconData, String)>)> whatsNew() => [
   (
+    '2.25',
+    [
+      (
+        Icons.bolt_rounded,
+        tr(
+          'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).',
+        ),
+      ),
+    ],
+  ),
+  (
+    '2.24',
+    [
+      (
+        Icons.pedal_bike_rounded,
+        tr(
+          'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.',
+        ),
+      ),
+      (
+        Icons.sync_problem_rounded,
+        tr(
+          'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.',
+        ),
+      ),
+    ],
+  ),
+  (
     '2.23',
     [
-      (Icons.sports_esports_rounded, tr('Zwift Play et Zwift Ride : chaque palette a deux boutons, vers l’intérieur et vers l’extérieur, à régler chacun. Tes réglages actuels valent pour les deux.')),
-      (Icons.lock_rounded, tr('Elite Rizer verrouillé (LED rouge) : ShiftLink l’affiche sous le Rizer et ne note plus un refus par seconde dans le journal.')),
-      (Icons.apps_rounded, tr('PedalCraft, suffer.online, Kardiacs, Sueur et TrainerKit sont reconnus par leur nom en OpenBikeControl.')),
-      (Icons.login_rounded, tr('MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.')),
+      (
+        Icons.sports_esports_rounded,
+        tr(
+          'Zwift Play et Zwift Ride : chaque palette a deux boutons, vers l’intérieur et vers l’extérieur, à régler chacun. Tes réglages actuels valent pour les deux.',
+        ),
+      ),
+      (
+        Icons.lock_rounded,
+        tr(
+          'Elite Rizer verrouillé (LED rouge) : ShiftLink l’affiche sous le Rizer et ne note plus un refus par seconde dans le journal.',
+        ),
+      ),
+      (
+        Icons.apps_rounded,
+        tr('PedalCraft, suffer.online, Kardiacs, Sueur et TrainerKit sont reconnus par leur nom en OpenBikeControl.'),
+      ),
+      (
+        Icons.login_rounded,
+        tr(
+          'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.',
+        ),
+      ),
     ],
   ),
   (
     '2.22',
     [
-      (Icons.system_update_rounded, tr('ShiftLink se met à jour tout seul : quand une nouvelle version sort, touche « Mettre à jour » et Android l’installe en gardant tes réglages.')),
+      (
+        Icons.system_update_rounded,
+        tr(
+          'ShiftLink se met à jour tout seul : quand une nouvelle version sort, touche « Mettre à jour » et Android l’installe en gardant tes réglages.',
+        ),
+      ),
       (Icons.apps_rounded, tr('Everycol a sa propre ligne dans la liste des applis (OpenBikeControl en Bluetooth).')),
-      (Icons.keyboard_rounded, tr('Clavier Bluetooth : chaque touche reste appuyée 50 ms, pour les jeux sur ordinateur qui ratent les appuis trop courts.')),
+      (
+        Icons.keyboard_rounded,
+        tr(
+          'Clavier Bluetooth : chaque touche reste appuyée 50 ms, pour les jeux sur ordinateur qui ratent les appuis trop courts.',
+        ),
+      ),
     ],
   ),
   (
@@ -28,7 +84,9 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
     [
       (
         Icons.hub_rounded,
-        tr('Applis connectées : tes sorties (ShiftLink et MyWhoosh) partent sur Garmin Connect et Intervals.icu. Réglages › Automatique › Applis connectées.'),
+        tr(
+          'Applis connectées : tes sorties (ShiftLink et MyWhoosh) partent sur Garmin Connect et Intervals.icu. Réglages › Automatique › Applis connectées.',
+        ),
       ),
     ],
   ),
@@ -37,7 +95,9 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
     [
       (
         Icons.sync_rounded,
-        tr('Connecte ton compte MyWhoosh : tes nouvelles sorties partent toutes seules sur Garmin Connect. Réglages › Automatique › Garmin Connect.'),
+        tr(
+          'Connecte ton compte MyWhoosh : tes nouvelles sorties partent toutes seules sur Garmin Connect. Réglages › Automatique › Garmin Connect.',
+        ),
       ),
     ],
   ),
@@ -46,7 +106,9 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
     [
       (
         Icons.watch_rounded,
-        tr('Garmin Connect : envoie tes sorties ShiftLink tout seul, ou un .fit de MyWhoosh (moyennes réparées). Réglages › Automatique.'),
+        tr(
+          'Garmin Connect : envoie tes sorties ShiftLink tout seul, ou un .fit de MyWhoosh (moyennes réparées). Réglages › Automatique.',
+        ),
       ),
     ],
   ),
@@ -55,7 +117,9 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
     [
       (
         Icons.lock_rounded,
-        tr('Le bouton SIM / ERG et Power Lock disent pourquoi ils ne s’activent pas : pédaler d’abord, trainer à connecter, ou séance ERG de l’appli.'),
+        tr(
+          'Le bouton SIM / ERG et Power Lock disent pourquoi ils ne s’activent pas : pédaler d’abord, trainer à connecter, ou séance ERG de l’appli.',
+        ),
       ),
     ],
   ),
@@ -65,15 +129,23 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
       (Icons.pedal_bike_rounded, tr('Tacx NEO Bike (bêta) : ses manettes et ses deux boutons pilotent ShiftLink.')),
       (
         Icons.air_rounded,
-        tr('Ventilateur Headwind : il peut suivre ta ceinture cardio reliée à ShiftLink, et tu règles où il démarre et où il est à fond.'),
+        tr(
+          'Ventilateur Headwind : il peut suivre ta ceinture cardio reliée à ShiftLink, et tu règles où il démarre et où il est à fond.',
+        ),
       ),
-      (Icons.terrain_rounded, tr('Elite Rizer : sa pente réelle s’affiche, et une pente refusée est notée dans le journal.')),
+      (
+        Icons.terrain_rounded,
+        tr('Elite Rizer : sa pente réelle s’affiche, et une pente refusée est notée dans le journal.'),
+      ),
     ],
   ),
   (
     '2.16',
     [
-      (Icons.gamepad_rounded, tr('Manettes du vélo CYCPLUS T7 (bêta) : dissocie-les d’abord du vélo dans l’appli CYCPLUS.')),
+      (
+        Icons.gamepad_rounded,
+        tr('Manettes du vélo CYCPLUS T7 (bêta) : dissocie-les d’abord du vélo dans l’appli CYCPLUS.'),
+      ),
       (Icons.apps_rounded, tr('Rampida a sa propre ligne dans la liste des applis.')),
     ],
   ),
@@ -81,7 +153,10 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
     '2.15',
     [
       (Icons.air_rounded, tr('Ventilateur Headwind : nouveau mode « Suit ta puissance ».')),
-      (Icons.credit_card_off_rounded, tr('Les lecteurs de cartes Square ne sont plus pris pour une manette Elite Square.')),
+      (
+        Icons.credit_card_off_rounded,
+        tr('Les lecteurs de cartes Square ne sont plus pris pour une manette Elite Square.'),
+      ),
     ],
   ),
   (
