@@ -1774,6 +1774,8 @@ const Map<String, String> pt = {
       'Provavelmente está ligado a outro app ou outro aparelho. Libere-o; o ShiftLink tenta de novo a cada 30 s.',
   'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
       'Marchas “Como a minha bike”: escolha o pedivela e o cassete (Shimano, SRAM, Campagnolo). Uma marcha por pinhão, com a coroa dupla pronta.',
+  'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).':
+      'Modo ERG do Zwift, MyWhoosh ou outra app ligada através do ShiftLink: + e − do comando sobem ou descem agora os watts alvo (passos de 10 W, ajustáveis em Marchas).',
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Rolo ocupado por outro app: após 3 tentativas, o ShiftLink avisa e tenta de novo a cada 30 s em vez de 5 s.',
   '{0} {1} v': '{0} {1} v',

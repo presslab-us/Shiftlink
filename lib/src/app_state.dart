@@ -2564,7 +2564,9 @@ class AppState extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (proxy.ergAlone) {
+    // ERG d'une appli branchée sur le trainer virtuel ShiftLink : les vitesses n'y
+    // changeraient rien non plus, + et − décalent donc la cible de l'appli.
+    if (proxy.ergAlone || (target.transport == Transport.proxy && proxy.ergThrough)) {
       final ok = proxy.ergAdjust(delta * ergButtonStep);
       _feedback(ok);
       shifts++;

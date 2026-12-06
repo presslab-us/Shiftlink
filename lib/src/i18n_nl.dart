@@ -1778,6 +1778,8 @@ const Map<String, String> nl = {
       'Hij is waarschijnlijk verbonden met een andere app of een ander apparaat. Maak hem vrij, ShiftLink probeert het elke 30 s opnieuw.',
   'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
       'Versnellingen „Zoals mijn fiets”: kies je crankstel en cassette (Shimano, SRAM, Campagnolo). Eén versnelling per tandwiel, met het dubbele kettingblad klaar.',
+  'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).':
+      'ERG-modus van Zwift, MyWhoosh of een andere app via ShiftLink: + en − op de controller verhogen of verlagen nu het doelvermogen (stappen van 10 W, instelbaar bij Versnellingen).',
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Fietstrainer bezet door een andere app: na 3 pogingen meldt ShiftLink het en probeert het elke 30 s in plaats van 5 s.',
   '{0} {1} v': '{0} {1}-speed',

@@ -1511,6 +1511,8 @@ const Map<String, String> zh = {
       '它可能已连接到其他应用或设备。请释放它，ShiftLink 每 30 秒重试一次。',
   'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
       '“和我的车一样”挡位：选择你的牙盘和飞轮（Shimano、SRAM、Campagnolo）。每个飞轮齿片一个挡位，双牙盘也已设好。',
+  'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).':
+      'Zwift、MyWhoosh 或其他通过 ShiftLink 连接的应用处于 ERG 模式时：控制器的 + 和 − 现在会提高或降低目标功率（每次 10 W，可在“变速”中调整）。',
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       '骑行台被其他应用占用：尝试 3 次后，ShiftLink 会提示你，并改为每 30 秒重试一次（原为 5 秒）。',
   '{0} {1} v': '{0} {1} 速',

@@ -549,6 +549,10 @@ class VirtualShiftingProxy {
   /// ERG piloté par ShiftLink lui-même (séance, escalier, ERG manuel), sans appli.
   bool get ergAlone => mode == TrainerMode.erg && appTargetPower != null && active && appClient == null;
 
+  /// ERG qui passe par ShiftLink : séance ShiftLink, ou appli (Zwift, MyWhoosh…)
+  /// branchée sur le trainer virtuel. ShiftLink peut alors décaler les watts.
+  bool get ergThrough => mode == TrainerMode.erg && appTargetPower != null && active;
+
   /// Une séance (ou l'escalier) est possible : trainer connecté, aucune appli ne le pilote.
   bool get canRunAlone => active && appClient == null;
 

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-APK%202.24.0-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the ShiftLink APK for Android"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-APK%202.25.0-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the ShiftLink APK for Android"></a>
   <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Requires Android 8 or later">
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Built with Flutter">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 open-source license">
@@ -114,8 +114,10 @@ it for the selected gear before sending it to the trainer:
 - grade + rolling resistance multiplied by the gear ratio k;
 - aerodynamic coefficient multiplied by k³, wind divided by k.
 
-24 gears, from ratio ×0.5 to ×2. In ERG mode, power passes through unchanged and
-gears have no effect.
+24 gears, from ratio ×0.5 to ×2. In ERG mode the app's target power passes
+through, and the controller's + / − raise or lower it instead of shifting (step
+set in Gears, 10 W by default). The offset stays when the app moves to the next
+interval.
 
 ## Supported controllers
 

@@ -1769,6 +1769,8 @@ const Map<String, String> en = {
       'It is probably connected to another app or device. Free it up; ShiftLink tries again every 30 s.',
   'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
       '“Like my bike” gears: pick your crankset and cassette (Shimano, SRAM, Campagnolo). One gear per cog, with the double chainring ready.',
+  'Mode ERG de Zwift, MyWhoosh ou une autre appli branchée sur ShiftLink : + et − de la manette montent ou baissent la cible en watts (pas de 10 W, réglable dans Vitesses).':
+      'ERG mode from Zwift, MyWhoosh or another app connected through ShiftLink: the controller\'s + and − now raise or lower the target watts (10 W steps, adjustable in Gears).',
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Trainer held by another app: after 3 tries, ShiftLink tells you and retries every 30 s instead of 5 s.',
   '{0} {1} v': '{0} {1}-speed',
