@@ -33,6 +33,7 @@ import 'net/update_check.dart';
 import 'outputs/hid_keyboard.dart';
 import 'outputs/obc_server.dart';
 import 'outputs/screen_taps.dart';
+import 'outputs/tv_remote.dart';
 import 'outputs/zwift_ride_emulator.dart';
 import 'phone_steering.dart';
 import 'ride/fit_fixer.dart';
@@ -174,6 +175,17 @@ class AppState extends ChangeNotifier {
   late final ObcServer obc = ObcServer(log: log);
   late final ZwiftRideEmulator zwiftRide = ZwiftRideEmulator(log: log)..onHaptic = relayHaptic;
   late final HidKeyboard keyboard = HidKeyboard(log: log);
+  late final TvRemote tv = TvRemote(
+    log: log,
+    read: (k) => prefs?.getString(k),
+    write: (k, v) async {
+      if (v == null) {
+        await prefs?.remove(k);
+      } else {
+        await prefs?.setString(k, v);
+      }
+    },
+  );
   late final ScreenTaps taps = ScreenTaps(log: log);
   AppLifecycleListener? _lifecycle;
   late final VirtualShiftingProxy proxy = VirtualShiftingProxy(log: log);
@@ -2103,6 +2115,7 @@ class AppState extends ChangeNotifier {
         final id = prefs?.getString('${s.kind.name}.id');
         if (id != null) unawaited(s.connectById(id, prefs?.getString('${s.kind.name}.name') ?? ''));
       }
+      if (tv.host != null) unawaited(tv.connect());
       final fanId = prefs?.getString('fanId');
       if (fanId != null) unawaited(fan.connectById(fanId, prefs?.getString('fanName') ?? 'KICKR Headwind'));
       final climbId = prefs?.getString('climbId');
@@ -2295,7 +2308,7 @@ class AppState extends ChangeNotifier {
       ShiftAction.shiftUp,
       ShiftAction.shiftDown,
       for (final a in ShiftAction.values)
-        if (a.isMedia || a.isPhone) a,
+        if (a.isMedia || a.isPhone || (a.isTv && tv.host != null)) a,
       if (fan.name.value != null) ...[ShiftAction.fanUp, ShiftAction.fanDown],
     };
     switch (target.transport) {
@@ -2393,6 +2406,7 @@ class AppState extends ChangeNotifier {
       }
       return true;
     }
+    if (a.isTv) return _tvAction(a, phase);
     if (a.isPhone) {
       if (end) return true;
       if (!taps.enabled.value) {
@@ -2430,6 +2444,26 @@ class AppState extends ChangeNotifier {
       }
     }
     return '« ${a.label} » non envoyé à ${target.label}';
+  }
+
+  /// Touche de la télécommande Android TV.
+  bool _tvAction(ShiftAction a, Phase phase) {
+    if (phase == Phase.end) return true;
+    final key = switch (a) {
+      ShiftAction.tvUp => TvKey.up,
+      ShiftAction.tvDown => TvKey.down,
+      ShiftAction.tvLeft => TvKey.left,
+      ShiftAction.tvRight => TvKey.right,
+      ShiftAction.tvSelect => TvKey.center,
+      ShiftAction.tvBack => TvKey.back,
+      ShiftAction.tvHome => TvKey.home,
+      ShiftAction.tvPlayPause => TvKey.playPause,
+      ShiftAction.tvVolumeUp => TvKey.volumeUp,
+      _ => TvKey.volumeDown,
+    };
+    final ok = tv.press(key);
+    if (!ok) log('« ${a.label} » : la télécommande TV n’est pas reliée');
+    return ok;
   }
 
   bool _tapAction(ShiftAction a, Phase phase) {
@@ -2718,6 +2752,8 @@ class AppState extends ChangeNotifier {
     batteryAlert,
     fan.state,
     fan.level,
+    tv.state,
+    tv.name,
     climb.state,
     climb.name,
     climb.grade,
@@ -2757,6 +2793,7 @@ class AppState extends ChangeNotifier {
     obc.stopBluetooth();
     zwiftRide.stop();
     keyboard.stop();
+    tv.disconnect();
     _lifecycle?.dispose();
     _hudListener?.removeListener(_updateHud);
     _resetEngines();

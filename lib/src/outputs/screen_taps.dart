@@ -28,7 +28,7 @@ const Map<String, Map<ShiftAction, Offset>> defaultTapPositions = {
 };
 
 /// Actions qu'on peut faire en touchant l'écran.
-bool isTappable(ShiftAction a) => !a.isMedia && !a.isPhone;
+bool isTappable(ShiftAction a) => !a.isMedia && !a.isPhone && !a.isTv;
 
 class ScreenTaps {
   static const _channel = MethodChannel('shiftlink/taps');

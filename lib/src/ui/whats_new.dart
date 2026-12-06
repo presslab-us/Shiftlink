@@ -7,6 +7,17 @@ import '../net/update_check.dart';
 /// Nouveautés par version, la plus récente en premier.
 List<(String, List<(IconData, String)>)> whatsNew() => [
   (
+    '2.26',
+    [
+      (
+        Icons.tv_rounded,
+        tr(
+          'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.',
+        ),
+      ),
+    ],
+  ),
+  (
     '2.25',
     [
       (

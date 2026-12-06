@@ -1783,4 +1783,64 @@ const Map<String, String> nl = {
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Fietstrainer bezet door een andere app: na 3 pogingen meldt ShiftLink het en probeert het elke 30 s in plaats van 5 s.',
   '{0} {1} v': '{0} {1}-speed',
+  'Android TV':
+      'Android TV',
+  'TV : haut':
+      'TV: omhoog',
+  'TV : bas':
+      'TV: omlaag',
+  'TV : gauche':
+      'TV: links',
+  'TV : droite':
+      'TV: rechts',
+  'TV : OK':
+      'TV: OK',
+  'TV : retour':
+      'TV: terug',
+  'TV : accueil':
+      'TV: start',
+  'TV : lecture / pause':
+      'TV: afspelen / pauze',
+  'TV : volume +':
+      'TV: volume +',
+  'TV : volume −':
+      'TV: volume −',
+  'La TV a refusé l’appairage. Réessaie.':
+      'De tv heeft het koppelen geweigerd. Probeer het opnieuw.',
+  'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
+      'Kan de tv niet bereiken. Hij moet aan staan en op hetzelfde wifi zitten.',
+  'L’appairage a expiré. Recommence.':
+      'Het koppelen is verlopen. Begin opnieuw.',
+  'Ce n’est pas le bon code. Regarde bien l’écran de la TV.':
+      'Dat is niet de juiste code. Kijk goed op het tv-scherm.',
+  'La TV a refusé le code. Recommence l’appairage.':
+      'De tv heeft de code geweigerd. Begin opnieuw met koppelen.',
+  'Télécommande TV':
+      'Tv-afstandsbediening',
+  'Piloter une Android TV':
+      'Een Android TV bedienen',
+  'NVIDIA Shield, Google TV… : tes boutons servent de télécommande, en Wi-Fi':
+      'NVIDIA Shield, Google TV…: je knoppen werken als afstandsbediening, via wifi',
+  'Reliée. Choisis les actions « TV » dans les boutons de ta manette.':
+      'Verbonden. Kies de “TV”-acties bij de knoppen van je controller.',
+  'Connexion… La TV doit être allumée, sur le même Wi-Fi.':
+      'Verbinden… De tv moet aan staan en op hetzelfde wifi zitten.',
+  'Oublier cette TV':
+      'Deze tv vergeten',
+  'Allume la TV. Le téléphone et la TV doivent être sur le même Wi-Fi.':
+      'Zet de tv aan. Telefoon en tv moeten op hetzelfde wifi zitten.',
+  'Entrer l’adresse IP de la TV':
+      'IP-adres van de tv invoeren',
+  'Sur la TV : Paramètres › Réseau et Internet':
+      'Op de tv: Instellingen › Netwerk en internet',
+  'Adresse IP de la TV':
+      'IP-adres van de tv',
+  'Appairée avec {0}':
+      'Gekoppeld met {0}',
+  'Code affiché sur la TV':
+      'Code op de tv',
+  'Tape les 6 caractères affichés sur {0}.':
+      'Typ de 6 tekens die {0} toont.',
+  'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
+      'Android TV-afstandsbediening: koppel je NVIDIA Shield of Google TV bij Apparaten en geef de knoppen van je controller “TV”-acties (pijlen, OK, terug, start, afspelen, volume).',
 };

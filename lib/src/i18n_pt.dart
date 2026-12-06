@@ -1779,4 +1779,64 @@ const Map<String, String> pt = {
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Rolo ocupado por outro app: após 3 tentativas, o ShiftLink avisa e tenta de novo a cada 30 s em vez de 5 s.',
   '{0} {1} v': '{0} {1} v',
+  'Android TV':
+      'Android TV',
+  'TV : haut':
+      'TV: cima',
+  'TV : bas':
+      'TV: baixo',
+  'TV : gauche':
+      'TV: esquerda',
+  'TV : droite':
+      'TV: direita',
+  'TV : OK':
+      'TV: OK',
+  'TV : retour':
+      'TV: voltar',
+  'TV : accueil':
+      'TV: início',
+  'TV : lecture / pause':
+      'TV: reproduzir / pausa',
+  'TV : volume +':
+      'TV: volume +',
+  'TV : volume −':
+      'TV: volume −',
+  'La TV a refusé l’appairage. Réessaie.':
+      'A TV recusou o emparelhamento. Tenta de novo.',
+  'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
+      'Não é possível ligar à TV. Tem de estar ligada e na mesma rede Wi-Fi.',
+  'L’appairage a expiré. Recommence.':
+      'O emparelhamento expirou. Recomeça.',
+  'Ce n’est pas le bon code. Regarde bien l’écran de la TV.':
+      'Não é o código certo. Olha bem para o ecrã da TV.',
+  'La TV a refusé le code. Recommence l’appairage.':
+      'A TV recusou o código. Recomeça o emparelhamento.',
+  'Télécommande TV':
+      'Comando da TV',
+  'Piloter une Android TV':
+      'Controlar uma Android TV',
+  'NVIDIA Shield, Google TV… : tes boutons servent de télécommande, en Wi-Fi':
+      'NVIDIA Shield, Google TV…: os teus botões servem de comando, por Wi-Fi',
+  'Reliée. Choisis les actions « TV » dans les boutons de ta manette.':
+      'Ligada. Escolhe as ações «TV» nos botões do teu comando.',
+  'Connexion… La TV doit être allumée, sur le même Wi-Fi.':
+      'A ligar… A TV tem de estar ligada e na mesma rede Wi-Fi.',
+  'Oublier cette TV':
+      'Esquecer esta TV',
+  'Allume la TV. Le téléphone et la TV doivent être sur le même Wi-Fi.':
+      'Liga a TV. O telemóvel e a TV têm de estar na mesma rede Wi-Fi.',
+  'Entrer l’adresse IP de la TV':
+      'Introduzir o endereço IP da TV',
+  'Sur la TV : Paramètres › Réseau et Internet':
+      'Na TV: Definições › Rede e Internet',
+  'Adresse IP de la TV':
+      'Endereço IP da TV',
+  'Appairée avec {0}':
+      'Emparelhada com {0}',
+  'Code affiché sur la TV':
+      'Código mostrado na TV',
+  'Tape les 6 caractères affichés sur {0}.':
+      'Escreve os 6 caracteres mostrados em {0}.',
+  'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
+      'Comando Android TV: emparelha a tua NVIDIA Shield ou Google TV em Dispositivos e atribui ações «TV» (setas, OK, voltar, início, reproduzir, volume) aos botões do teu comando.',
 };

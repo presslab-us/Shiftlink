@@ -17,6 +17,7 @@ import 'diagnostic_page.dart';
 import 'learn_controller_page.dart';
 import 'settings_page.dart' show SteeringTuner;
 import 'trainer_tools.dart';
+import 'tv_remote_card.dart';
 import 'widgets.dart';
 
 /// Choix de l'appli d'entraînement dans une feuille.
@@ -201,6 +202,8 @@ class DevicesPage extends StatelessWidget {
             _FanCard(app: app),
             const SizedBox(height: 10),
             _ClimbCard(app: app),
+            SectionHeader(tr('Télécommande TV')),
+            TvRemoteCard(app: app),
             SectionHeader(tr('Direction')),
             GroupCard(
               children: [
