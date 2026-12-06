@@ -1767,4 +1767,33 @@ const Map<String, String> es = {
       'MyWhoosh solo permite una sesión a la vez y tu cuenta ya está abierta en otro dispositivo (la app MyWhoosh). Dos soluciones:\n• «Usar la web de MyWhoosh» abajo: inicias sesión en la web, sin cerrar la app.\n• O en la app MyWhoosh, cierra sesión (Menú › Cerrar sesión), conecta ShiftLink aquí y luego vuelve a entrar en la app.',
   'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.':
       'MyWhoosh: si tu cuenta ya está abierta en la app MyWhoosh, ShiftLink prueba otro inicio de sesión o pasa por la web de MyWhoosh sin cerrar la app.',
+  'Comme mon vélo':
+      'Como mi bici',
+  'Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.':
+      'Tus platos y tu cassette: una marcha por piñón, como en la carretera.',
+  'Le nombre de dents est écrit sur le pédalier et sur la cassette.':
+      'El número de dientes está escrito en los platos y en el cassette.',
+  'Pédalier':
+      'Platos',
+  '{0} (mono-plateau)':
+      '{0} (1×)',
+  'Cassette':
+      'Cassette',
+  '{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.':
+      '{0} marchas por plato. «Cambiar de plato» pasa del {1} al {2}.',
+  '{0} vitesses, une par pignon.':
+      '{0} marchas, una por piñón.',
+  'Choisir {0} × {1}':
+      'Elegir {0} × {1}',
+  '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '{0} no responde: probablemente está conectado a otra app u otro dispositivo. Libéralo; ShiftLink lo reintenta cada 30 s.',
+  '{0} ne répond pas':
+      '{0} no responde',
+  'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      'Probablemente está conectado a otra app u otro dispositivo. Libéralo; ShiftLink lo reintenta cada 30 s.',
+  'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
+      'Marchas «Como mi bici»: elige tus platos y tu cassette (Shimano, SRAM, Campagnolo). Una marcha por piñón, con el doble plato listo.',
+  'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
+      'Rodillo ocupado por otra app: tras 3 intentos, ShiftLink te avisa y lo reintenta cada 30 s en vez de 5 s.',
+  '{0} {1} v': '{0} {1} v',
 };

@@ -1743,4 +1743,33 @@ const Map<String, String> en = {
       'MyWhoosh allows only one sign-in at a time and your account is already open on another device (the MyWhoosh app). Two ways out:\n• “Use the MyWhoosh website” below: you sign in on the website, without closing the app.\n• Or in the MyWhoosh app, log out (Menu › Log out), connect ShiftLink here, then sign the app back in.',
   'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.':
       'MyWhoosh: if your account is already open in the MyWhoosh app, ShiftLink tries another sign-in, or goes through the MyWhoosh website without closing the app.',
+  'Comme mon vélo':
+      'Like my bike',
+  'Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.':
+      'Your crankset and cassette: one gear per cog, just like on the road.',
+  'Le nombre de dents est écrit sur le pédalier et sur la cassette.':
+      'The tooth counts are printed on the crankset and on the cassette.',
+  'Pédalier':
+      'Crankset',
+  '{0} (mono-plateau)':
+      '{0} (1×)',
+  'Cassette':
+      'Cassette',
+  '{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.':
+      '{0} gears per chainring. “Change chainring” switches from the {1} to the {2}.',
+  '{0} vitesses, une par pignon.':
+      '{0} gears, one per cog.',
+  'Choisir {0} × {1}':
+      'Choose {0} × {1}',
+  '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '{0} isn\'t responding: it is probably connected to another app or device. Free it up; ShiftLink tries again every 30 s.',
+  '{0} ne répond pas':
+      '{0} isn\'t responding',
+  'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      'It is probably connected to another app or device. Free it up; ShiftLink tries again every 30 s.',
+  'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
+      '“Like my bike” gears: pick your crankset and cassette (Shimano, SRAM, Campagnolo). One gear per cog, with the double chainring ready.',
+  'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
+      'Trainer held by another app: after 3 tries, ShiftLink tells you and retries every 30 s instead of 5 s.',
+  '{0} {1} v': '{0} {1}-speed',
 };

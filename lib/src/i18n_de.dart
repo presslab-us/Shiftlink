@@ -1760,4 +1760,33 @@ const Map<String, String> de = {
       'MyWhoosh erlaubt nur eine Anmeldung gleichzeitig, und dein Konto ist schon auf einem anderen Gerät offen (MyWhoosh-App). Zwei Wege:\n• „Über die MyWhoosh-Website“ unten: du meldest dich auf der Website an, ohne die App zu schließen.\n• Oder melde dich in der MyWhoosh-App ab (Menü › Abmelden), verbinde ShiftLink hier und melde die App dann wieder an.',
   'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.':
       'MyWhoosh: Ist dein Konto schon in der MyWhoosh-App offen, versucht ShiftLink eine andere Anmeldung oder geht über die MyWhoosh-Website, ohne die App zu schließen.',
+  'Comme mon vélo':
+      'Wie mein Rad',
+  'Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.':
+      'Deine Kurbel und Kassette: ein Gang pro Ritzel, wie auf der Straße.',
+  'Le nombre de dents est écrit sur le pédalier et sur la cassette.':
+      'Die Zähnezahlen stehen auf der Kurbel und auf der Kassette.',
+  'Pédalier':
+      'Kurbel',
+  '{0} (mono-plateau)':
+      '{0} (1-fach)',
+  'Cassette':
+      'Kassette',
+  '{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.':
+      '{0} Gänge pro Kettenblatt. „Kettenblatt wechseln“ schaltet vom {1} auf das {2}.',
+  '{0} vitesses, une par pignon.':
+      '{0} Gänge, einer pro Ritzel.',
+  'Choisir {0} × {1}':
+      '{0} × {1} wählen',
+  '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '{0} antwortet nicht: Er ist wohl mit einer anderen App oder einem anderen Gerät verbunden. Gib ihn frei, ShiftLink versucht es alle 30 s erneut.',
+  '{0} ne répond pas':
+      '{0} antwortet nicht',
+  'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      'Er ist wohl mit einer anderen App oder einem anderen Gerät verbunden. Gib ihn frei, ShiftLink versucht es alle 30 s erneut.',
+  'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
+      'Gänge „Wie mein Rad“: Wähle Kurbel und Kassette (Shimano, SRAM, Campagnolo). Ein Gang pro Ritzel, und das Zweifach-Kettenblatt ist bereit.',
+  'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
+      'Rollentrainer von einer anderen App belegt: Nach 3 Versuchen sagt ShiftLink es dir und versucht es alle 30 s statt alle 5 s.',
+  '{0} {1} v': '{0} {1}-fach',
 };

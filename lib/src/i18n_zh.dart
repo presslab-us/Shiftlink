@@ -1485,4 +1485,33 @@ const Map<String, String> zh = {
       'MyWhoosh 同一时间只允许一个登录，而你的账户已在另一台设备（MyWhoosh 应用）上登录。两种办法：\n• 点下方“使用 MyWhoosh 网站”：在网站上登录，无需关闭应用。\n• 或在 MyWhoosh 应用中退出登录（菜单 › 退出），在这里连接 ShiftLink，然后重新登录应用。',
   'MyWhoosh : si ton compte est déjà ouvert dans l’appli MyWhoosh, ShiftLink essaie une autre connexion, ou passe par le site MyWhoosh sans fermer l’appli.':
       'MyWhoosh：如果你的账户已在 MyWhoosh 应用中登录，ShiftLink 会尝试另一种登录方式，或通过 MyWhoosh 网站登录而无需关闭应用。',
+  'Comme mon vélo':
+      '和我的车一样',
+  'Ton pédalier et ta cassette : une vitesse par pignon, comme sur la route.':
+      '你的牙盘和飞轮：每个飞轮齿片一个挡位，和在路上一样。',
+  'Le nombre de dents est écrit sur le pédalier et sur la cassette.':
+      '齿数印在牙盘和飞轮上。',
+  'Pédalier':
+      '牙盘',
+  '{0} (mono-plateau)':
+      '{0}（单盘）',
+  'Cassette':
+      '飞轮',
+  '{0} vitesses par plateau. « Changer de plateau » passe du {1} au {2}.':
+      '每个牙盘 {0} 个挡位。“切换牙盘”在 {1} 和 {2} 之间切换。',
+  '{0} vitesses, une par pignon.':
+      '{0} 个挡位，每个飞轮齿片一个。',
+  'Choisir {0} × {1}':
+      '选择 {0} × {1}',
+  '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '{0} 没有响应：它可能已连接到其他应用或设备。请释放它，ShiftLink 每 30 秒重试一次。',
+  '{0} ne répond pas':
+      '{0} 没有响应',
+  'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.':
+      '它可能已连接到其他应用或设备。请释放它，ShiftLink 每 30 秒重试一次。',
+  'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.':
+      '“和我的车一样”挡位：选择你的牙盘和飞轮（Shimano、SRAM、Campagnolo）。每个飞轮齿片一个挡位，双牙盘也已设好。',
+  'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
+      '骑行台被其他应用占用：尝试 3 次后，ShiftLink 会提示你，并改为每 30 秒重试一次（原为 5 秒）。',
+  '{0} {1} v': '{0} {1} 速',
 };

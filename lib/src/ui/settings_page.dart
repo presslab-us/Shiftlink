@@ -125,6 +125,8 @@ class SettingsPage extends StatelessWidget {
                   subtitle: app.target.transport == Transport.proxy
                       ? (app.shifting.custom
                             ? tr('Personnalisées · {0} vitesses', [app.shifting.ratios.length])
+                            : app.shifting.presetId == myBikePresetId
+                            ? _myBikeLine(app.shifting)
                             : preset?.name)
                       : tr('Quand ShiftLink gère les vitesses (Zwift, MyWhoosh…)'),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ShiftingPage(app: app))),
@@ -493,4 +495,10 @@ class _AnglePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_AnglePainter old) => old.angle != angle || old.threshold != threshold;
+}
+
+/// « Comme mon vélo · 50/34 × 11-34 ».
+String _myBikeLine(ShiftingConfig c) {
+  final mine = myBikeOf(c);
+  return mine == null ? tr('Comme mon vélo') : '${tr('Comme mon vélo')} · ${mine.$1.label} × ${mine.$2.range}';
 }

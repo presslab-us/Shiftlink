@@ -7,6 +7,23 @@ import '../net/update_check.dart';
 /// Nouveautés par version, la plus récente en premier.
 List<(String, List<(IconData, String)>)> whatsNew() => [
   (
+    '2.24',
+    [
+      (
+        Icons.pedal_bike_rounded,
+        tr(
+          'Vitesses « Comme mon vélo » : choisis ton pédalier et ta cassette (Shimano, SRAM, Campagnolo). Une vitesse par pignon, et le double plateau est prêt.',
+        ),
+      ),
+      (
+        Icons.sync_problem_rounded,
+        tr(
+          'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.',
+        ),
+      ),
+    ],
+  ),
+  (
     '2.23',
     [
       (Icons.sports_esports_rounded, tr('Zwift Play et Zwift Ride : chaque palette a deux boutons, vers l’intérieur et vers l’extérieur, à régler chacun. Tes réglages actuels valent pour les deux.')),

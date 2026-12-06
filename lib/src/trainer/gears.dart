@@ -30,6 +30,93 @@ const gearPresets = [
   GearPreset('mtb', 'VTT 1×12 (32 × 10-52)', [52, 42, 36, 32, 28, 24, 21, 18, 16, 14, 12, 10], 32),
 ];
 
+/// Pédalier d'un vrai vélo : grand plateau, et petit plateau (0 = mono-plateau).
+class Crankset {
+  final String id;
+  final int big;
+  final int small;
+  const Crankset(this.id, this.big, [this.small = 0]);
+
+  bool get isDouble => small > 0;
+
+  /// « 50/34 » ou « 40 ».
+  String get label => isDouble ? '$big/$small' : '$big';
+}
+
+/// Cassette d'un vrai vélo, pignons du plus petit au plus grand (comme sur la boîte).
+class Cassette {
+  final String id;
+  final String brand;
+  final List<int> teeth;
+  const Cassette(this.id, this.brand, this.teeth);
+
+  /// « Shimano 12 v ».
+  String get title => tr('{0} {1} v', [brand, teeth.length]);
+
+  /// « 11-34 ».
+  String get range => '${teeth.first}-${teeth.last}';
+
+  /// Ordre de ShiftLink : du plus facile (le plus grand pignon) au plus dur.
+  List<int> get easyFirst => teeth.reversed.toList();
+}
+
+const cranksets = [
+  Crankset('53_39', 53, 39),
+  Crankset('52_36', 52, 36),
+  Crankset('50_37', 50, 37),
+  Crankset('50_34', 50, 34),
+  Crankset('48_35', 48, 35),
+  Crankset('46_33', 46, 33),
+  Crankset('46_30', 46, 30),
+  Crankset('1x44', 44),
+  Crankset('1x42', 42),
+  Crankset('1x40', 40),
+  Crankset('1x38', 38),
+  Crankset('1x36', 36),
+  Crankset('1x34', 34),
+  Crankset('1x32', 32),
+];
+
+const cassettes = [
+  Cassette('sh12_1130', 'Shimano', [11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 27, 30]),
+  Cassette('sh12_1134', 'Shimano', [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30, 34]),
+  Cassette('sh11_1225', 'Shimano', [12, 13, 14, 15, 16, 17, 18, 19, 21, 23, 25]),
+  Cassette('sh11_1128', 'Shimano', [11, 12, 13, 14, 15, 17, 19, 21, 23, 25, 28]),
+  Cassette('sh11_1130', 'Shimano', [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30]),
+  Cassette('sh11_1132', 'Shimano', [11, 12, 13, 14, 16, 18, 20, 22, 25, 28, 32]),
+  Cassette('sh11_1134', 'Shimano', [11, 13, 15, 17, 19, 21, 23, 25, 27, 30, 34]),
+  Cassette('sh10_1128', 'Shimano', [11, 12, 13, 14, 15, 17, 19, 21, 24, 28]),
+  Cassette('sram12_1028', 'SRAM', [10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 28]),
+  Cassette('sram12_1033', 'SRAM', [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 33]),
+  Cassette('sram12_1036', 'SRAM', [10, 11, 12, 13, 15, 17, 19, 21, 24, 28, 32, 36]),
+  Cassette('xplr_1044', 'SRAM XPLR', [10, 11, 13, 15, 17, 19, 21, 24, 28, 32, 38, 44]),
+  Cassette('eagle_1050', 'SRAM Eagle', [10, 12, 14, 16, 18, 21, 24, 28, 32, 36, 42, 50]),
+  Cassette('eagle_1052', 'SRAM Eagle', [10, 12, 14, 16, 18, 21, 24, 28, 32, 36, 42, 52]),
+  Cassette('campa12_1129', 'Campagnolo', [11, 12, 13, 14, 15, 16, 17, 19, 21, 23, 26, 29]),
+  Cassette('campa12_1132', 'Campagnolo', [11, 12, 13, 14, 15, 17, 19, 21, 23, 26, 29, 32]),
+  Cassette('campa11_1129', 'Campagnolo', [11, 12, 13, 14, 15, 17, 19, 21, 23, 26, 29]),
+];
+
+/// Id des vitesses « Comme mon vélo ».
+const myBikePresetId = 'bike';
+
+/// Pédalier et cassette du catalogue qui donnent ces réglages, sinon null.
+(Crankset, Cassette)? myBikeOf(ShiftingConfig c) {
+  if (c.presetId != myBikePresetId || c.custom) return null;
+  final crank = cranksets.where((k) => k.big == c.ring && k.small == c.smallRing).firstOrNull;
+  final cassette = cassettes.where((k) => _sameTeeth(k.easyFirst, c.cogs)).firstOrNull;
+  if (crank == null || cassette == null) return null;
+  return (crank, cassette);
+}
+
+bool _sameTeeth(List<int> a, List<int> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
 /// Réglages des vitesses virtuelles.
 class ShiftingConfig {
   final String presetId;
@@ -119,6 +206,18 @@ class ShiftingConfig {
     smallRing: p.smallRing,
     doubleRing: p.smallRing > 0 && base.doubleRing,
   );
+
+  /// Vitesses de ton vrai vélo : un pignon = une vitesse. Avec deux plateaux, le
+  /// double plateau est allumé et l'action « Changer de plateau » passe de l'un à l'autre.
+  factory ShiftingConfig.fromBike(Crankset crank, Cassette cassette, [ShiftingConfig base = const ShiftingConfig()]) =>
+      base.copyWith(
+        presetId: myBikePresetId,
+        ratios: const [],
+        cogs: cassette.easyFirst,
+        ring: crank.big,
+        smallRing: crank.small,
+        doubleRing: crank.isDouble,
+      );
 
   bool get custom => ratios.isNotEmpty;
   bool get classic => !custom && cogs.isEmpty;

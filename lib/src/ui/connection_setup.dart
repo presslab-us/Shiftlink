@@ -590,11 +590,15 @@ class TrainerSetup extends StatelessWidget {
           health: switch (t.state.value) {
             LinkState.connected => Health.ok,
             LinkState.connecting => Health.waiting,
-            LinkState.disconnected => Health.off,
+            LinkState.disconnected => t.unreachable.value ? Health.waiting : Health.off,
           },
           text: switch (t.state.value) {
             LinkState.connected => tr('Home trainer : {0}', [t.name.value]),
             LinkState.connecting => tr('Connexion à {0}…', [t.name.value]),
+            LinkState.disconnected when t.unreachable.value => tr(
+              '{0} ne répond pas : il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.',
+              [t.name.value],
+            ),
             LinkState.disconnected => tr('Aucun home trainer connecté'),
           },
           trailing: ValueListenableBuilder(

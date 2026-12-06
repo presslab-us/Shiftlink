@@ -118,6 +118,45 @@ class TrainerClient {
   BluetoothCharacteristic? _cp;
   StreamSubscription<BluetoothConnectionState>? _connSub;
   bool _wanted = false;
+
+  /// Échecs de connexion d'affilée au trainer voulu.
+  int _failures = 0;
+
+  /// Après [unreachableAfter] échecs d'affilée : le trainer est sans doute pris par
+  /// une autre appli (Zwift, MyWhoosh…) ou un autre appareil. ShiftLink le dit,
+  /// et réessaie plus calmement (toutes les 30 s au lieu de 5 s).
+  final ValueNotifier<bool> unreachable = ValueNotifier(false);
+  static const unreachableAfter = 3;
+
+  /// Attente avant le prochain essai, selon le nombre d'échecs d'affilée.
+  static Duration retryDelay(int failures) =>
+      failures >= unreachableAfter ? const Duration(seconds: 30) : const Duration(seconds: 5);
+
+  String? _target;
+
+  /// Un autre trainer que celui qui échouait : on repart de zéro.
+  void _aim(String key) {
+    if (_target == key) return;
+    _target = key;
+    _failures = 0;
+    unreachable.value = false;
+  }
+
+  void _connected() {
+    _failures = 0;
+    unreachable.value = false;
+  }
+
+  void _failed() {
+    _failures++;
+    if (_failures == unreachableAfter) {
+      unreachable.value = true;
+      log(
+        'Home trainer : toujours injoignable. Il est peut-être relié à une autre appli ou à un autre appareil. Nouvel essai toutes les 30 s.',
+      );
+    }
+  }
+
   Future<void> _writeChain = Future.value();
 
   // FE-C
@@ -235,6 +274,7 @@ class TrainerClient {
 
   Future<void> connect(BluetoothDevice device, String label) async {
     _wanted = true;
+    _aim(device.remoteId.str);
     _device = device;
     name.value = label;
     state.value = LinkState.connecting;
@@ -258,6 +298,7 @@ class TrainerClient {
       } else {
         throw Exception('ni FTMS, ni FE-C, ni protocole Wahoo');
       }
+      _connected();
       state.value = LinkState.connected;
       final proto = switch (kind.value) {
         TrainerKind.fec => 'FE-C',
@@ -274,6 +315,7 @@ class TrainerClient {
         }
       });
     } catch (e) {
+      _failed();
       state.value = LinkState.disconnected;
       log('Home trainer : échec de connexion ($e)');
       try {
@@ -285,7 +327,7 @@ class TrainerClient {
 
   void _retry(Future<void> Function() again) {
     if (!_wanted) return;
-    Future.delayed(const Duration(seconds: 5), () {
+    Future.delayed(retryDelay(_failures), () {
       if (_wanted && state.value == LinkState.disconnected) again();
     });
   }
@@ -405,6 +447,7 @@ class TrainerClient {
 
   Future<void> _connectWifi(String host, int port, String label) async {
     _wanted = true;
+    _aim('wifi:$host:$port');
     name.value = label;
     state.value = LinkState.connecting;
     try {
@@ -445,11 +488,13 @@ class TrainerClient {
         await _request(Dircon.msgEnableNotifications, [...Dircon.uuidBytes(Ftms.machineStatus), 1]);
       } catch (_) {}
       kind.value = TrainerKind.wifi;
+      _connected();
       state.value = LinkState.connected;
       await _write(Ftms.requestControl());
       await _write(Ftms.startResume());
       log('Home trainer $label connecté (Wi-Fi)');
     } catch (e) {
+      _failed();
       log('Home trainer Wi-Fi : échec de connexion ($e)');
       _socket?.destroy();
       _socket = null;
@@ -502,6 +547,8 @@ class TrainerClient {
 
   Future<void> disconnect() async {
     _wanted = false;
+    _failures = 0;
+    unreachable.value = false;
     await _connSub?.cancel();
     state.value = LinkState.disconnected;
     try {

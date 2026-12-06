@@ -974,6 +974,14 @@ class TrainerForWorkoutCard extends StatelessWidget {
       ),
       LinkState.connected => (Tones.green, Icons.check_circle_rounded, tr('Home trainer prêt'), t.name.value),
       LinkState.connecting => (Tones.blue, Icons.sync_rounded, tr('Connexion à {0}…', [t.name.value]), null),
+      LinkState.disconnected when t.unreachable.value => (
+        Tones.orange,
+        Icons.warning_amber_rounded,
+        tr('{0} ne répond pas', [t.name.value]),
+        tr(
+          'Il est sans doute relié à une autre appli ou à un autre appareil. Libère-le, ShiftLink réessaie toutes les 30 s.',
+        ),
+      ),
       LinkState.disconnected => (
         Tones.grey,
         Icons.pedal_bike,
