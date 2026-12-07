@@ -1843,4 +1843,20 @@ const Map<String, String> nl = {
       'Typ de 6 tekens die {0} toont.',
   'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
       'Android TV-afstandsbediening: koppel je NVIDIA Shield of Google TV bij Apparaten en geef de knoppen van je controller “TV”-acties (pijlen, OK, terug, start, afspelen, volume).',
+  'ERG : cible 1':
+      'ERG: doel 1',
+  'ERG : cible 2':
+      'ERG: doel 2',
+  'Cibles ERG':
+      'ERG-doelen',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Zet „ERG: doel 1” of „ERG: doel 2” op een knop: één druk zet de trainer op deze watts, vanuit SIM of een ERG zonder app. Handig voor een sprint of herstel.',
+  'Cible 1 (W)': 'Doel 1 (W)',
+  'Cible 2 (W)': 'Doel 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} watt',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Acties „ERG: doel 1” en „ERG: doel 2”: één druk zet de trainer op jouw watts (sprint, herstel). Stel ze in bij Virtuele versnellingen › Geavanceerde instellingen.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Een ingedrukte knop die herhaalt (versnellingen, intensiteit) stopt na 15 s als het loslaten verloren gaat.',
 };

@@ -2287,6 +2287,7 @@ class AppState extends ChangeNotifier {
       resolve: (id, g) => prefs == null ? null : keymap.actionFor(c.driver, id, g),
       resolveCombo: (a, b) => prefs == null ? null : keymap.comboFor(c.driver, a, b),
       inCombo: (id) => prefs != null && keymap.inCombo(c.driver, id),
+      onRepeatStopped: (id) => log('${c.driver.labelOf(id)} : répétition arrêtée après 15 s sans relâchement'),
       doubleWindow: Duration(milliseconds: doubleClickMs),
       longDelay: Duration(milliseconds: longPressMs),
       fire: (id, g, a, phase) {
@@ -2328,6 +2329,8 @@ class AppState extends ChangeNotifier {
         out.addAll([
           ShiftAction.ergUp,
           ShiftAction.ergDown,
+          ShiftAction.ergPreset1,
+          ShiftAction.ergPreset2,
           ShiftAction.powerLock,
           if (shifting.doubleRing) ShiftAction.frontShift,
         ]);
@@ -2363,6 +2366,10 @@ class AppState extends ChangeNotifier {
     if (a == ShiftAction.powerLock) {
       if (end) return true;
       return togglePowerLock();
+    }
+    if (a == ShiftAction.ergPreset1 || a == ShiftAction.ergPreset2) {
+      if (end) return true;
+      return setErgPreset(a == ShiftAction.ergPreset1 ? shifting.ergPreset1 : shifting.ergPreset2);
     }
     if ((a == ShiftAction.ergUp || a == ShiftAction.ergDown) && proxy.powerLock.value != null) {
       if (end) return true;
@@ -2546,6 +2553,31 @@ class AppState extends ChangeNotifier {
       return tr('{0} impose déjà les watts (séance ERG) : Power Lock n’est pas possible.', [target.label]);
     }
     return tr('Pédale d’abord : Power Lock garde les watts que tu pousses (30 W minimum).');
+  }
+
+  /// Actions « ERG : cible » : le trainer passe tout de suite à [watts].
+  /// Avec Power Lock, ce sont les watts tenus qui changent.
+  bool setErgPreset(int watts) {
+    final bool ok;
+    if (proxy.powerLock.value != null) {
+      ok = proxy.adjustPowerLock(watts - proxy.powerLock.value!);
+    } else {
+      ok = target.transport == Transport.proxy && proxy.ergSet(watts);
+      if (ok) unawaited(prefs?.setInt('lastErg', proxy.ergTarget ?? watts));
+    }
+    if (!ok) log(ergPresetRefusal());
+    if (ok && voice && !demo) _say(tr('ERG, {0} watts', [watts]));
+    _feedback(ok);
+    notifyListeners();
+    return ok;
+  }
+
+  /// Pourquoi une cible ERG n'a pas pu partir (ligne du journal).
+  String ergPresetRefusal() {
+    if (target.transport != Transport.proxy) return 'Cible ERG : seulement quand ShiftLink pilote le trainer';
+    if (!proxy.active) return 'Cible ERG : trainer non connecté';
+    if (proxy.appClient != null) return 'Cible ERG : une appli pilote le trainer, elle impose ses watts ou sa pente';
+    return 'Cible ERG : une séance, un palier ou un parcours est en cours';
   }
 
   /// Curseur de l'ERG fixe (écran Rouler).

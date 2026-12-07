@@ -157,6 +157,16 @@ class ShiftingConfig {
   /// Pas des boutons « Intensité » en ERG, en watts.
   final int ergStep;
 
+  /// Watts des actions « ERG : cible 1 » et « ERG : cible 2 » (un sprint, une récup…).
+  final int ergPreset1;
+  final int ergPreset2;
+  static const minErgPreset = 50;
+  static const maxErgPreset = 1000;
+
+  /// Cible ERG suivante ([sign] = +1 ou −1) : par pas de 10 W, dans les bornes.
+  static int ergPresetStep(int watts, int sign) =>
+      (sign > 0 ? (watts ~/ 10 + 1) * 10 : ((watts - 1) ~/ 10) * 10).clamp(minErgPreset, maxErgPreset);
+
   /// ERG manuel (sans appli) : départ à la dernière cible ('last') ou à la puissance actuelle ('current').
   final String ergStart;
 
@@ -185,6 +195,8 @@ class ShiftingConfig {
     this.totalKg = referenceKg,
     this.smoothing = false,
     this.ergStep = 10,
+    this.ergPreset1 = 300,
+    this.ergPreset2 = 150,
     this.ergStart = 'last',
     this.vibrate = true,
     this.sound = false,
@@ -238,6 +250,8 @@ class ShiftingConfig {
     double? totalKg,
     bool? smoothing,
     int? ergStep,
+    int? ergPreset1,
+    int? ergPreset2,
     String? ergStart,
     bool? vibrate,
     bool? sound,
@@ -259,6 +273,8 @@ class ShiftingConfig {
     totalKg: totalKg ?? this.totalKg,
     smoothing: smoothing ?? this.smoothing,
     ergStep: ergStep ?? this.ergStep,
+    ergPreset1: ergPreset1 ?? this.ergPreset1,
+    ergPreset2: ergPreset2 ?? this.ergPreset2,
     ergStart: ergStart ?? this.ergStart,
     vibrate: vibrate ?? this.vibrate,
     sound: sound ?? this.sound,
@@ -282,6 +298,8 @@ class ShiftingConfig {
     'totalKg': totalKg,
     'smoothing': smoothing,
     'ergStep': ergStep,
+    'ergPreset1': ergPreset1,
+    'ergPreset2': ergPreset2,
     'ergStart': ergStart,
     'vibrate': vibrate,
     'sound': sound,
@@ -290,6 +308,10 @@ class ShiftingConfig {
   };
 
   String encode() => jsonEncode(toJson());
+
+  /// Watts d'une cible ERG lus dans un réglage enregistré, ramenés dans les bornes.
+  static int _preset(Object? v, int fallback) =>
+      v is int ? v.clamp(minErgPreset, maxErgPreset) : fallback;
 
   static ShiftingConfig decode(String? raw) {
     if (raw == null) return const ShiftingConfig();
@@ -312,6 +334,8 @@ class ShiftingConfig {
         totalKg: (m['totalKg'] as num?)?.toDouble() ?? d.totalKg,
         smoothing: m['smoothing'] as bool? ?? d.smoothing,
         ergStep: m['ergStep'] as int? ?? d.ergStep,
+        ergPreset1: _preset(m['ergPreset1'], d.ergPreset1),
+        ergPreset2: _preset(m['ergPreset2'], d.ergPreset2),
         ergStart: m['ergStart'] as String? ?? d.ergStart,
         vibrate: m['vibrate'] as bool? ?? d.vibrate,
         sound: m['sound'] as bool? ?? d.sound,

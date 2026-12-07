@@ -1858,4 +1858,20 @@ const Map<String, String> es = {
       'Escribe los 6 caracteres que muestra {0}.',
   'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
       'Mando de Android TV: vincula tu NVIDIA Shield o tu Google TV en Dispositivos y asigna acciones «TV» (flechas, OK, atrás, inicio, reproducir, volumen) a los botones de tu mando.',
+  'ERG : cible 1':
+      'ERG: objetivo 1',
+  'ERG : cible 2':
+      'ERG: objetivo 2',
+  'Cibles ERG':
+      'Objetivos ERG',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Pon «ERG: objetivo 1» u «ERG: objetivo 2» en un botón: una pulsación pone el rodillo a esos vatios, desde SIM o un ERG sin app. Útil para un sprint o una recuperación.',
+  'Cible 1 (W)': 'Objetivo 1 (W)',
+  'Cible 2 (W)': 'Objetivo 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} vatios',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Acciones «ERG: objetivo 1» y «ERG: objetivo 2»: una pulsación pone el rodillo a tus vatios (sprint, recuperación). Ajústalas en Marchas virtuales › Ajustes avanzados.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Un botón mantenido que repite (marchas, intensidad) se detiene tras 15 s si se pierde su liberación.',
 };

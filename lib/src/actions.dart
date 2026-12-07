@@ -49,6 +49,8 @@ enum ShiftAction {
   usePowerUp('Power-up', Icons.bolt, ActionGroup.game),
   ergUp('Intensité +', Icons.trending_up, ActionGroup.training, repeat: true),
   ergDown('Intensité −', Icons.trending_down, ActionGroup.training, repeat: true),
+  ergPreset1('ERG : cible 1', Icons.looks_one_outlined, ActionGroup.training),
+  ergPreset2('ERG : cible 2', Icons.looks_two_outlined, ActionGroup.training),
   powerLock('Power Lock', Icons.lock_outline, ActionGroup.training),
   pause('Pause', Icons.pause_circle_outline, ActionGroup.training),
   skipInterval('Intervalle suivant', Icons.skip_next_outlined, ActionGroup.training),

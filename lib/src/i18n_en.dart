@@ -1834,4 +1834,20 @@ const Map<String, String> en = {
       'Type the 6 characters shown on {0}.',
   'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
       'Android TV remote: pair your NVIDIA Shield or Google TV in Devices, then give “TV” actions (arrows, OK, back, home, play, volume) to your controller’s buttons.',
+  'ERG : cible 1':
+      'ERG: target 1',
+  'ERG : cible 2':
+      'ERG: target 2',
+  'Cibles ERG':
+      'ERG targets',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Put “ERG: target 1” or “ERG: target 2” on a button: one press sets the trainer to these watts, from SIM or an ERG without an app. Handy for a sprint or a recovery.',
+  'Cible 1 (W)': 'Target 1 (W)',
+  'Cible 2 (W)': 'Target 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} watts',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      '“ERG: target 1” and “ERG: target 2” actions: one press sets the trainer to your watts (sprint, recovery). Set them in Virtual gears › Advanced settings.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'A held button that repeats (gears, intensity) stops after 15 s if its release gets lost.',
 };

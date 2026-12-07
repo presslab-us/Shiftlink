@@ -409,6 +409,29 @@ class VirtualShiftingProxy {
     return true;
   }
 
+  /// ERG directement à [watts] (actions « ERG : cible »). Sans appli qui pilote,
+  /// part de la SIM ou change l'ERG manuel ou fixe en cours. Refusé quand une
+  /// appli est reliée (elle impose ses watts ou sa pente), pendant une séance,
+  /// un palier ou un parcours ShiftLink, et sans trainer. Renvoie false si refusé.
+  bool ergSet(int watts) {
+    if (!active || appClient != null) return false;
+    if (workout.value != null || staircase.value != null || routeRun.value != null) return false;
+    final w = watts.clamp(0, maxErgWatts);
+    if (fixedErg.value != null) {
+      setFixedErg(w);
+      return true;
+    }
+    if (mode != TrainerMode.erg || appTargetPower == null) {
+      mode = TrainerMode.erg;
+      log('ERG manuel : $w W');
+    }
+    appTargetPower = w;
+    ergOffset.value = 0;
+    lastErgTarget = ergTarget;
+    sendToTrainer(Ftms.targetPower(ergTarget!));
+    return true;
+  }
+
   /// Dernière puissance ERG demandée (pour reprendre là où on en était).
   int? lastErgTarget;
 

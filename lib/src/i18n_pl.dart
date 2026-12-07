@@ -1855,4 +1855,20 @@ const Map<String, String> pl = {
       'Wpisz 6 znaków wyświetlanych na {0}.',
   'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
       'Pilot Android TV: sparuj NVIDIA Shield lub Google TV w zakładce Urządzenia, a potem przypisz akcje „TV” (strzałki, OK, wstecz, ekran główny, odtwarzanie, głośność) przyciskom kontrolera.',
+  'ERG : cible 1':
+      'ERG: cel 1',
+  'ERG : cible 2':
+      'ERG: cel 2',
+  'Cibles ERG':
+      'Cele ERG',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Przypisz „ERG: cel 1” lub „ERG: cel 2” do przycisku: jedno naciśnięcie ustawia trenażer na te waty, z trybu SIM lub ERG bez aplikacji. Przydatne do sprintu lub regeneracji.',
+  'Cible 1 (W)': 'Cel 1 (W)',
+  'Cible 2 (W)': 'Cel 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} watów',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Akcje „ERG: cel 1” i „ERG: cel 2”: jedno naciśnięcie ustawia trenażer na twoje waty (sprint, regeneracja). Ustaw je w Wirtualne biegi › Ustawienia zaawansowane.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Przytrzymany przycisk, który powtarza (biegi, intensywność), zatrzymuje się po 15 s, jeśli zgubi się jego zwolnienie.',
 };

@@ -1857,4 +1857,20 @@ const Map<String, String> it = {
       'Digita i 6 caratteri mostrati su {0}.',
   'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
       'Telecomando Android TV: abbina la tua NVIDIA Shield o Google TV in Dispositivi, poi assegna azioni «TV» (frecce, OK, indietro, home, play, volume) ai pulsanti del tuo controller.',
+  'ERG : cible 1':
+      'ERG: obiettivo 1',
+  'ERG : cible 2':
+      'ERG: obiettivo 2',
+  'Cibles ERG':
+      'Obiettivi ERG',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Metti «ERG: obiettivo 1» o «ERG: obiettivo 2» su un tasto: una pressione porta il rullo a questi watt, dalla SIM o da un ERG senza app. Comodo per uno sprint o un recupero.',
+  'Cible 1 (W)': 'Obiettivo 1 (W)',
+  'Cible 2 (W)': 'Obiettivo 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} watt',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Azioni «ERG: obiettivo 1» e «ERG: obiettivo 2»: una pressione porta il rullo ai tuoi watt (sprint, recupero). Impostale in Rapporti virtuali › Impostazioni avanzate.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Un tasto tenuto premuto che ripete (rapporti, intensità) si ferma dopo 15 s se il rilascio va perso.',
 };

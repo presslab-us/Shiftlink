@@ -1576,4 +1576,20 @@ const Map<String, String> zh = {
       '输入 {0} 上显示的 6 个字符。',
   'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
       'Android TV 遥控：在“设备”中配对你的 NVIDIA Shield 或 Google TV，然后给控制器按键设置“电视”动作（方向、确定、返回、主屏幕、播放、音量）。',
+  'ERG : cible 1':
+      'ERG：目标 1',
+  'ERG : cible 2':
+      'ERG：目标 2',
+  'Cibles ERG':
+      'ERG 目标',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      '把“ERG：目标 1”或“ERG：目标 2”设到一个按键上：按一下，骑行台就切到这个功率，可从 SIM 或无应用的 ERG 切换。适合冲刺或恢复。',
+  'Cible 1 (W)': '目标 1（W）',
+  'Cible 2 (W)': '目标 2（W）',
+  'ERG, {0} watts':
+      'ERG，{0} 瓦',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      '“ERG：目标 1”和“ERG：目标 2”动作：按一下，骑行台就切到你的功率（冲刺、恢复）。在 虚拟挡位 › 高级设置 中设置。',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      '按住后会重复的按键（挡位、强度），如果松开信号丢失，15 秒后会自动停止。',
 };

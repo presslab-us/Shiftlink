@@ -7,6 +7,19 @@ import '../net/update_check.dart';
 /// Nouveautés par version, la plus récente en premier.
 List<(String, List<(IconData, String)>)> whatsNew() => [
   (
+    '2.27',
+    [
+      (
+        Icons.looks_one_rounded,
+        tr('Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.'),
+      ),
+      (
+        Icons.timer_off_rounded,
+        tr('Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.'),
+      ),
+    ],
+  ),
+  (
     '2.26',
     [
       (
