@@ -1516,4 +1516,80 @@ const Map<String, String> zh = {
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       '骑行台被其他应用占用：尝试 3 次后，ShiftLink 会提示你，并改为每 30 秒重试一次（原为 5 秒）。',
   '{0} {1} v': '{0} {1} 速',
+  'Android TV':
+      'Android TV',
+  'TV : haut':
+      '电视：上',
+  'TV : bas':
+      '电视：下',
+  'TV : gauche':
+      '电视：左',
+  'TV : droite':
+      '电视：右',
+  'TV : OK':
+      '电视：确定',
+  'TV : retour':
+      '电视：返回',
+  'TV : accueil':
+      '电视：主屏幕',
+  'TV : lecture / pause':
+      '电视：播放 / 暂停',
+  'TV : volume +':
+      '电视：音量 +',
+  'TV : volume −':
+      '电视：音量 −',
+  'La TV a refusé l’appairage. Réessaie.':
+      '电视拒绝了配对。请重试。',
+  'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
+      '无法连接电视。电视需要开机并连接同一 Wi-Fi。',
+  'L’appairage a expiré. Recommence.':
+      '配对已过期。请重新开始。',
+  'Ce n’est pas le bon code. Regarde bien l’écran de la TV.':
+      '代码不对。请仔细看电视屏幕。',
+  'La TV a refusé le code. Recommence l’appairage.':
+      '电视拒绝了代码。请重新配对。',
+  'Télécommande TV':
+      '电视遥控器',
+  'Piloter une Android TV':
+      '控制 Android TV',
+  'NVIDIA Shield, Google TV… : tes boutons servent de télécommande, en Wi-Fi':
+      'NVIDIA Shield、Google TV……：你的按键通过 Wi-Fi 充当遥控器',
+  'Reliée. Choisis les actions « TV » dans les boutons de ta manette.':
+      '已连接。在控制器按键中选择“电视”动作。',
+  'Connexion… La TV doit être allumée, sur le même Wi-Fi.':
+      '正在连接……电视需要开机并连接同一 Wi-Fi。',
+  'Oublier cette TV':
+      '忘记这台电视',
+  'Allume la TV. Le téléphone et la TV doivent être sur le même Wi-Fi.':
+      '打开电视。手机和电视需要连接同一 Wi-Fi。',
+  'Entrer l’adresse IP de la TV':
+      '输入电视的 IP 地址',
+  'Sur la TV : Paramètres › Réseau et Internet':
+      '在电视上：设置 › 网络和互联网',
+  'Adresse IP de la TV':
+      '电视 IP 地址',
+  'Appairée avec {0}':
+      '已与 {0} 配对',
+  'Code affiché sur la TV':
+      '电视上显示的代码',
+  'Tape les 6 caractères affichés sur {0}.':
+      '输入 {0} 上显示的 6 个字符。',
+  'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
+      'Android TV 遥控：在“设备”中配对你的 NVIDIA Shield 或 Google TV，然后给控制器按键设置“电视”动作（方向、确定、返回、主屏幕、播放、音量）。',
+  'ERG : cible 1':
+      'ERG：目标 1',
+  'ERG : cible 2':
+      'ERG：目标 2',
+  'Cibles ERG':
+      'ERG 目标',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      '把“ERG：目标 1”或“ERG：目标 2”设到一个按键上：按一下，骑行台就切到这个功率，可从 SIM 或无应用的 ERG 切换。适合冲刺或恢复。',
+  'Cible 1 (W)': '目标 1（W）',
+  'Cible 2 (W)': '目标 2（W）',
+  'ERG, {0} watts':
+      'ERG，{0} 瓦',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      '“ERG：目标 1”和“ERG：目标 2”动作：按一下，骑行台就切到你的功率（冲刺、恢复）。在 虚拟挡位 › 高级设置 中设置。',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      '按住后会重复的按键（挡位、强度），如果松开信号丢失，15 秒后会自动停止。',
 };

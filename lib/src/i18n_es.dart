@@ -1798,4 +1798,80 @@ const Map<String, String> es = {
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Rodillo ocupado por otra app: tras 3 intentos, ShiftLink te avisa y lo reintenta cada 30 s en vez de 5 s.',
   '{0} {1} v': '{0} {1} v',
+  'Android TV':
+      'Android TV',
+  'TV : haut':
+      'TV: arriba',
+  'TV : bas':
+      'TV: abajo',
+  'TV : gauche':
+      'TV: izquierda',
+  'TV : droite':
+      'TV: derecha',
+  'TV : OK':
+      'TV: OK',
+  'TV : retour':
+      'TV: atrás',
+  'TV : accueil':
+      'TV: inicio',
+  'TV : lecture / pause':
+      'TV: reproducir / pausa',
+  'TV : volume +':
+      'TV: volumen +',
+  'TV : volume −':
+      'TV: volumen −',
+  'La TV a refusé l’appairage. Réessaie.':
+      'La TV rechazó la vinculación. Inténtalo de nuevo.',
+  'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
+      'No se puede conectar con la TV. Debe estar encendida y en la misma Wi-Fi.',
+  'L’appairage a expiré. Recommence.':
+      'La vinculación ha caducado. Empieza de nuevo.',
+  'Ce n’est pas le bon code. Regarde bien l’écran de la TV.':
+      'No es el código correcto. Mira bien la pantalla de la TV.',
+  'La TV a refusé le code. Recommence l’appairage.':
+      'La TV rechazó el código. Vuelve a vincularla.',
+  'Télécommande TV':
+      'Mando de TV',
+  'Piloter une Android TV':
+      'Controlar una Android TV',
+  'NVIDIA Shield, Google TV… : tes boutons servent de télécommande, en Wi-Fi':
+      'NVIDIA Shield, Google TV…: tus botones sirven de mando a distancia, por Wi-Fi',
+  'Reliée. Choisis les actions « TV » dans les boutons de ta manette.':
+      'Conectada. Elige las acciones «TV» en los botones de tu mando.',
+  'Connexion… La TV doit être allumée, sur le même Wi-Fi.':
+      'Conectando… La TV debe estar encendida y en la misma Wi-Fi.',
+  'Oublier cette TV':
+      'Olvidar esta TV',
+  'Allume la TV. Le téléphone et la TV doivent être sur le même Wi-Fi.':
+      'Enciende la TV. El teléfono y la TV deben estar en la misma Wi-Fi.',
+  'Entrer l’adresse IP de la TV':
+      'Introducir la dirección IP de la TV',
+  'Sur la TV : Paramètres › Réseau et Internet':
+      'En la TV: Ajustes › Red e Internet',
+  'Adresse IP de la TV':
+      'Dirección IP de la TV',
+  'Appairée avec {0}':
+      'Vinculada con {0}',
+  'Code affiché sur la TV':
+      'Código mostrado en la TV',
+  'Tape les 6 caractères affichés sur {0}.':
+      'Escribe los 6 caracteres que muestra {0}.',
+  'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
+      'Mando de Android TV: vincula tu NVIDIA Shield o tu Google TV en Dispositivos y asigna acciones «TV» (flechas, OK, atrás, inicio, reproducir, volumen) a los botones de tu mando.',
+  'ERG : cible 1':
+      'ERG: objetivo 1',
+  'ERG : cible 2':
+      'ERG: objetivo 2',
+  'Cibles ERG':
+      'Objetivos ERG',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Pon «ERG: objetivo 1» u «ERG: objetivo 2» en un botón: una pulsación pone el rodillo a esos vatios, desde SIM o un ERG sin app. Útil para un sprint o una recuperación.',
+  'Cible 1 (W)': 'Objetivo 1 (W)',
+  'Cible 2 (W)': 'Objetivo 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} vatios',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Acciones «ERG: objetivo 1» y «ERG: objetivo 2»: una pulsación pone el rodillo a tus vatios (sprint, recuperación). Ajústalas en Marchas virtuales › Ajustes avanzados.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Un botón mantenido que repite (marchas, intensidad) se detiene tras 15 s si se pierde su liberación.',
 };

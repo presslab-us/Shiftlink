@@ -46,7 +46,7 @@ class _ShiftingPageState extends State<ShiftingPage> {
     ),
   );
 
-  Widget _stepper(String label, int value, int min, int max, ValueChanged<int> onChanged) => Row(
+  Widget _stepper(String label, int value, int min, int max, ValueChanged<int> onChanged, {double width = 44}) => Row(
     children: [
       Expanded(child: Text(label)),
       IconButton.filledTonal(
@@ -54,11 +54,15 @@ class _ShiftingPageState extends State<ShiftingPage> {
         icon: const Icon(Icons.remove),
       ),
       SizedBox(
-        width: 44,
-        child: Text(
-          '$value',
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        width: width,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            '$value',
+            maxLines: 1,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          ),
         ),
       ),
       IconButton.filledTonal(onPressed: value < max ? () => onChanged(value + 1) : null, icon: const Icon(Icons.add)),
@@ -83,6 +87,18 @@ class _ShiftingPageState extends State<ShiftingPage> {
     if (picked == null || !mounted) return;
     await _set(ShiftingConfig.fromBike(picked.$1, picked.$2, c));
   }
+
+  /// Réglage en watts, de 10 en 10, dans les bornes des cibles ERG.
+  Widget _wattsStepper(String label, int value, ValueChanged<int> onChanged) => _stepper(
+    label,
+    value,
+    ShiftingConfig.minErgPreset,
+    ShiftingConfig.maxErgPreset,
+    (v) => onChanged(
+      ShiftingConfig.ergPresetStep(value, v > value ? 1 : -1),
+    ),
+    width: 64,
+  );
 
   static Map<String, String> get _presetHelp => {
     'classic': tr('Polyvalent : des écarts réguliers, du très facile au très dur.'),
@@ -413,6 +429,14 @@ class _ShiftingPageState extends State<ShiftingPage> {
                   selected: {c.ergStart},
                   onSelectionChanged: (v) => _set(c.copyWith(ergStart: v.first)),
                 ),
+                _section(
+                  tr('Cibles ERG'),
+                  tr(
+                    'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.',
+                  ),
+                ),
+                _wattsStepper(tr('Cible 1 (W)'), c.ergPreset1, (v) => _set(c.copyWith(ergPreset1: v))),
+                _wattsStepper(tr('Cible 2 (W)'), c.ergPreset2, (v) => _set(c.copyWith(ergPreset2: v))),
                 _section(
                   tr('Power Lock'),
                   tr('L’action « Power Lock » garde tes watts du moment, même quand la route monte. Un nouvel appui relâche.'),

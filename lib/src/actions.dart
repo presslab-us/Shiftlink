@@ -21,6 +21,7 @@ enum ActionGroup {
   training('Entraînement'),
   accessories('Accessoires'),
   media('Musique'),
+  tv('Android TV'),
   phone('Téléphone');
 
   final String _label;
@@ -48,6 +49,8 @@ enum ShiftAction {
   usePowerUp('Power-up', Icons.bolt, ActionGroup.game),
   ergUp('Intensité +', Icons.trending_up, ActionGroup.training, repeat: true),
   ergDown('Intensité −', Icons.trending_down, ActionGroup.training, repeat: true),
+  ergPreset1('ERG : cible 1', Icons.looks_one_outlined, ActionGroup.training),
+  ergPreset2('ERG : cible 2', Icons.looks_two_outlined, ActionGroup.training),
   powerLock('Power Lock', Icons.lock_outline, ActionGroup.training),
   pause('Pause', Icons.pause_circle_outline, ActionGroup.training),
   skipInterval('Intervalle suivant', Icons.skip_next_outlined, ActionGroup.training),
@@ -58,6 +61,16 @@ enum ShiftAction {
   mediaPrevious('Morceau précédent', Icons.skip_previous, ActionGroup.media),
   volumeUp('Volume +', Icons.volume_up, ActionGroup.media, repeat: true),
   volumeDown('Volume −', Icons.volume_down, ActionGroup.media, repeat: true),
+  tvUp('TV : haut', Icons.keyboard_arrow_up, ActionGroup.tv, repeat: true),
+  tvDown('TV : bas', Icons.keyboard_arrow_down, ActionGroup.tv, repeat: true),
+  tvLeft('TV : gauche', Icons.keyboard_arrow_left, ActionGroup.tv, repeat: true),
+  tvRight('TV : droite', Icons.keyboard_arrow_right, ActionGroup.tv, repeat: true),
+  tvSelect('TV : OK', Icons.radio_button_checked, ActionGroup.tv),
+  tvBack('TV : retour', Icons.arrow_back, ActionGroup.tv),
+  tvHome('TV : accueil', Icons.home_outlined, ActionGroup.tv),
+  tvPlayPause('TV : lecture / pause', Icons.play_arrow, ActionGroup.tv),
+  tvVolumeUp('TV : volume +', Icons.volume_up, ActionGroup.tv, repeat: true),
+  tvVolumeDown('TV : volume −', Icons.volume_down, ActionGroup.tv, repeat: true),
   phoneBack('Retour Android', Icons.arrow_back, ActionGroup.phone),
   phoneHome('Écran d’accueil', Icons.home_outlined, ActionGroup.phone),
   phoneRecents('Applis récentes', Icons.layers_outlined, ActionGroup.phone),
@@ -80,4 +93,5 @@ enum ShiftAction {
 
   bool get isMedia => group == ActionGroup.media;
   bool get isPhone => group == ActionGroup.phone;
+  bool get isTv => group == ActionGroup.tv;
 }

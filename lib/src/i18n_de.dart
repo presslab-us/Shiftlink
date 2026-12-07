@@ -1791,4 +1791,80 @@ const Map<String, String> de = {
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Rollentrainer von einer anderen App belegt: Nach 3 Versuchen sagt ShiftLink es dir und versucht es alle 30 s statt alle 5 s.',
   '{0} {1} v': '{0} {1}-fach',
+  'Android TV':
+      'Android TV',
+  'TV : haut':
+      'TV: hoch',
+  'TV : bas':
+      'TV: runter',
+  'TV : gauche':
+      'TV: links',
+  'TV : droite':
+      'TV: rechts',
+  'TV : OK':
+      'TV: OK',
+  'TV : retour':
+      'TV: zurück',
+  'TV : accueil':
+      'TV: Startbildschirm',
+  'TV : lecture / pause':
+      'TV: Wiedergabe / Pause',
+  'TV : volume +':
+      'TV: Lauter',
+  'TV : volume −':
+      'TV: Leiser',
+  'La TV a refusé l’appairage. Réessaie.':
+      'Der Fernseher hat die Kopplung abgelehnt. Versuche es erneut.',
+  'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
+      'Fernseher nicht erreichbar. Er muss eingeschaltet und im selben WLAN sein.',
+  'L’appairage a expiré. Recommence.':
+      'Die Kopplung ist abgelaufen. Fang neu an.',
+  'Ce n’est pas le bon code. Regarde bien l’écran de la TV.':
+      'Das ist nicht der richtige Code. Schau genau auf den Fernseher.',
+  'La TV a refusé le code. Recommence l’appairage.':
+      'Der Fernseher hat den Code abgelehnt. Starte die Kopplung neu.',
+  'Télécommande TV':
+      'TV-Fernbedienung',
+  'Piloter une Android TV':
+      'Android TV steuern',
+  'NVIDIA Shield, Google TV… : tes boutons servent de télécommande, en Wi-Fi':
+      'NVIDIA Shield, Google TV…: deine Tasten werden zur Fernbedienung, per WLAN',
+  'Reliée. Choisis les actions « TV » dans les boutons de ta manette.':
+      'Verbunden. Wähle die „TV“-Aktionen bei den Tasten deines Controllers.',
+  'Connexion… La TV doit être allumée, sur le même Wi-Fi.':
+      'Verbinde… Der Fernseher muss eingeschaltet und im selben WLAN sein.',
+  'Oublier cette TV':
+      'Diesen Fernseher vergessen',
+  'Allume la TV. Le téléphone et la TV doivent être sur le même Wi-Fi.':
+      'Schalte den Fernseher ein. Handy und Fernseher müssen im selben WLAN sein.',
+  'Entrer l’adresse IP de la TV':
+      'IP-Adresse des Fernsehers eingeben',
+  'Sur la TV : Paramètres › Réseau et Internet':
+      'Auf dem Fernseher: Einstellungen › Netzwerk und Internet',
+  'Adresse IP de la TV':
+      'IP-Adresse des Fernsehers',
+  'Appairée avec {0}':
+      'Gekoppelt mit {0}',
+  'Code affiché sur la TV':
+      'Code auf dem Fernseher',
+  'Tape les 6 caractères affichés sur {0}.':
+      'Gib die 6 Zeichen ein, die {0} anzeigt.',
+  'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
+      'Android-TV-Fernbedienung: Kopple deine NVIDIA Shield oder Google TV unter Geräte und gib den Tasten deines Controllers „TV“-Aktionen (Pfeile, OK, zurück, Start, Wiedergabe, Lautstärke).',
+  'ERG : cible 1':
+      'ERG: Ziel 1',
+  'ERG : cible 2':
+      'ERG: Ziel 2',
+  'Cibles ERG':
+      'ERG-Ziele',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Lege „ERG: Ziel 1“ oder „ERG: Ziel 2“ auf eine Taste: Ein Druck setzt den Rollentrainer auf diese Watt, aus SIM oder einem ERG ohne App. Praktisch für einen Sprint oder eine Erholung.',
+  'Cible 1 (W)': 'Ziel 1 (W)',
+  'Cible 2 (W)': 'Ziel 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} Watt',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Aktionen „ERG: Ziel 1“ und „ERG: Ziel 2“: Ein Druck setzt den Rollentrainer auf deine Watt (Sprint, Erholung). Einstellen unter Virtuelle Gänge › Erweiterte Einstellungen.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Eine gehaltene Taste, die wiederholt (Gänge, Intensität), stoppt nach 15 s, wenn ihr Loslassen verloren geht.',
 };

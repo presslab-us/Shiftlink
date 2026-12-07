@@ -33,6 +33,7 @@ import 'net/update_check.dart';
 import 'outputs/hid_keyboard.dart';
 import 'outputs/obc_server.dart';
 import 'outputs/screen_taps.dart';
+import 'outputs/tv_remote.dart';
 import 'outputs/zwift_ride_emulator.dart';
 import 'phone_steering.dart';
 import 'ride/fit_fixer.dart';
@@ -174,6 +175,17 @@ class AppState extends ChangeNotifier {
   late final ObcServer obc = ObcServer(log: log);
   late final ZwiftRideEmulator zwiftRide = ZwiftRideEmulator(log: log)..onHaptic = relayHaptic;
   late final HidKeyboard keyboard = HidKeyboard(log: log);
+  late final TvRemote tv = TvRemote(
+    log: log,
+    read: (k) => prefs?.getString(k),
+    write: (k, v) async {
+      if (v == null) {
+        await prefs?.remove(k);
+      } else {
+        await prefs?.setString(k, v);
+      }
+    },
+  );
   late final ScreenTaps taps = ScreenTaps(log: log);
   AppLifecycleListener? _lifecycle;
   late final VirtualShiftingProxy proxy = VirtualShiftingProxy(log: log);
@@ -2103,6 +2115,7 @@ class AppState extends ChangeNotifier {
         final id = prefs?.getString('${s.kind.name}.id');
         if (id != null) unawaited(s.connectById(id, prefs?.getString('${s.kind.name}.name') ?? ''));
       }
+      if (tv.host != null) unawaited(tv.connect());
       final fanId = prefs?.getString('fanId');
       if (fanId != null) unawaited(fan.connectById(fanId, prefs?.getString('fanName') ?? 'KICKR Headwind'));
       final climbId = prefs?.getString('climbId');
@@ -2274,6 +2287,7 @@ class AppState extends ChangeNotifier {
       resolve: (id, g) => prefs == null ? null : keymap.actionFor(c.driver, id, g),
       resolveCombo: (a, b) => prefs == null ? null : keymap.comboFor(c.driver, a, b),
       inCombo: (id) => prefs != null && keymap.inCombo(c.driver, id),
+      onRepeatStopped: (id) => log('${c.driver.labelOf(id)} : répétition arrêtée après 15 s sans relâchement'),
       doubleWindow: Duration(milliseconds: doubleClickMs),
       longDelay: Duration(milliseconds: longPressMs),
       fire: (id, g, a, phase) {
@@ -2295,7 +2309,7 @@ class AppState extends ChangeNotifier {
       ShiftAction.shiftUp,
       ShiftAction.shiftDown,
       for (final a in ShiftAction.values)
-        if (a.isMedia || a.isPhone) a,
+        if (a.isMedia || a.isPhone || (a.isTv && tv.host != null)) a,
       if (fan.name.value != null) ...[ShiftAction.fanUp, ShiftAction.fanDown],
     };
     switch (target.transport) {
@@ -2315,6 +2329,8 @@ class AppState extends ChangeNotifier {
         out.addAll([
           ShiftAction.ergUp,
           ShiftAction.ergDown,
+          ShiftAction.ergPreset1,
+          ShiftAction.ergPreset2,
           ShiftAction.powerLock,
           if (shifting.doubleRing) ShiftAction.frontShift,
         ]);
@@ -2350,6 +2366,10 @@ class AppState extends ChangeNotifier {
     if (a == ShiftAction.powerLock) {
       if (end) return true;
       return togglePowerLock();
+    }
+    if (a == ShiftAction.ergPreset1 || a == ShiftAction.ergPreset2) {
+      if (end) return true;
+      return setErgPreset(a == ShiftAction.ergPreset1 ? shifting.ergPreset1 : shifting.ergPreset2);
     }
     if ((a == ShiftAction.ergUp || a == ShiftAction.ergDown) && proxy.powerLock.value != null) {
       if (end) return true;
@@ -2393,6 +2413,7 @@ class AppState extends ChangeNotifier {
       }
       return true;
     }
+    if (a.isTv) return _tvAction(a, phase);
     if (a.isPhone) {
       if (end) return true;
       if (!taps.enabled.value) {
@@ -2430,6 +2451,26 @@ class AppState extends ChangeNotifier {
       }
     }
     return '« ${a.label} » non envoyé à ${target.label}';
+  }
+
+  /// Touche de la télécommande Android TV.
+  bool _tvAction(ShiftAction a, Phase phase) {
+    if (phase == Phase.end) return true;
+    final key = switch (a) {
+      ShiftAction.tvUp => TvKey.up,
+      ShiftAction.tvDown => TvKey.down,
+      ShiftAction.tvLeft => TvKey.left,
+      ShiftAction.tvRight => TvKey.right,
+      ShiftAction.tvSelect => TvKey.center,
+      ShiftAction.tvBack => TvKey.back,
+      ShiftAction.tvHome => TvKey.home,
+      ShiftAction.tvPlayPause => TvKey.playPause,
+      ShiftAction.tvVolumeUp => TvKey.volumeUp,
+      _ => TvKey.volumeDown,
+    };
+    final ok = tv.press(key);
+    if (!ok) log('« ${a.label} » : la télécommande TV n’est pas reliée');
+    return ok;
   }
 
   bool _tapAction(ShiftAction a, Phase phase) {
@@ -2512,6 +2553,31 @@ class AppState extends ChangeNotifier {
       return tr('{0} impose déjà les watts (séance ERG) : Power Lock n’est pas possible.', [target.label]);
     }
     return tr('Pédale d’abord : Power Lock garde les watts que tu pousses (30 W minimum).');
+  }
+
+  /// Actions « ERG : cible » : le trainer passe tout de suite à [watts].
+  /// Avec Power Lock, ce sont les watts tenus qui changent.
+  bool setErgPreset(int watts) {
+    final bool ok;
+    if (proxy.powerLock.value != null) {
+      ok = proxy.adjustPowerLock(watts - proxy.powerLock.value!);
+    } else {
+      ok = target.transport == Transport.proxy && proxy.ergSet(watts);
+      if (ok) unawaited(prefs?.setInt('lastErg', proxy.ergTarget ?? watts));
+    }
+    if (!ok) log(ergPresetRefusal());
+    if (ok && voice && !demo) _say(tr('ERG, {0} watts', [watts]));
+    _feedback(ok);
+    notifyListeners();
+    return ok;
+  }
+
+  /// Pourquoi une cible ERG n'a pas pu partir (ligne du journal).
+  String ergPresetRefusal() {
+    if (target.transport != Transport.proxy) return 'Cible ERG : seulement quand ShiftLink pilote le trainer';
+    if (!proxy.active) return 'Cible ERG : trainer non connecté';
+    if (proxy.appClient != null) return 'Cible ERG : une appli pilote le trainer, elle impose ses watts ou sa pente';
+    return 'Cible ERG : une séance, un palier ou un parcours est en cours';
   }
 
   /// Curseur de l'ERG fixe (écran Rouler).
@@ -2718,6 +2784,8 @@ class AppState extends ChangeNotifier {
     batteryAlert,
     fan.state,
     fan.level,
+    tv.state,
+    tv.name,
     climb.state,
     climb.name,
     climb.grade,
@@ -2757,6 +2825,7 @@ class AppState extends ChangeNotifier {
     obc.stopBluetooth();
     zwiftRide.stop();
     keyboard.stop();
+    tv.disconnect();
     _lifecycle?.dispose();
     _hudListener?.removeListener(_updateHud);
     _resetEngines();

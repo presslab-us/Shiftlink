@@ -17,6 +17,10 @@ class GestureEngine {
   static const defaultLongDelay = Duration(milliseconds: 500);
   static const repeatEvery = Duration(milliseconds: 250);
 
+  /// Une répétition s'arrête d'elle-même au bout de ce temps : si le relâchement
+  /// s'est perdu alors que la manette reste connectée, elle ne tourne pas sans fin.
+  static const maxRepeat = Duration(seconds: 15);
+
   final ActionResolver resolve;
   final ActionSink fire;
   final bool reportsRelease;
@@ -26,6 +30,9 @@ class GestureEngine {
 
   /// Le bouton fait-il partie d'une combinaison ? Son clic attend alors le relâchement.
   final bool Function(String buttonId)? inCombo;
+
+  /// Appelé quand une répétition s'arrête faute de relâchement ([maxRepeat]).
+  final void Function(String buttonId)? onRepeatStopped;
 
   final Duration doubleWindow;
   final Duration longDelay;
@@ -37,6 +44,7 @@ class GestureEngine {
     required this.reportsRelease,
     this.resolveCombo,
     this.inCombo,
+    this.onRepeatStopped,
     this.doubleWindow = defaultDoubleWindow,
     this.longDelay = defaultLongDelay,
   });
@@ -89,9 +97,7 @@ class GestureEngine {
           fire(id, Gesture.long, long, Phase.start);
         } else {
           fire(id, Gesture.long, long, Phase.once);
-          if (long.repeat) {
-            st.repeatTimer = Timer.periodic(repeatEvery, (_) => fire(id, Gesture.long, long, Phase.once));
-          }
+          if (long.repeat) _repeat(st, id, Gesture.long, long);
         }
       });
     }
@@ -151,8 +157,19 @@ class GestureEngine {
   }
 
   void _startRepeat(_ButtonState st, String id, Gesture g, ShiftAction a) {
-    st.longTimer = Timer(longDelay, () {
-      st.repeatTimer = Timer.periodic(repeatEvery, (_) => fire(id, g, a, Phase.once));
+    st.longTimer = Timer(longDelay, () => _repeat(st, id, g, a));
+  }
+
+  /// Répète [a] tant que le bouton est tenu, au plus [maxRepeat].
+  void _repeat(_ButtonState st, String id, Gesture g, ShiftAction a) {
+    final maxTicks = maxRepeat.inMilliseconds ~/ repeatEvery.inMilliseconds;
+    st.repeatTimer = Timer.periodic(repeatEvery, (t) {
+      if (t.tick > maxTicks) {
+        t.cancel();
+        onRepeatStopped?.call(id);
+        return;
+      }
+      fire(id, g, a, Phase.once);
     });
   }
 

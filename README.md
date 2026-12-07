@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-APK%202.25.0-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the ShiftLink APK for Android"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-APK%202.26.0-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download the ShiftLink APK for Android"></a>
   <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Requires Android 8 or later">
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Built with Flutter">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL-3.0 open-source license">
@@ -25,6 +25,7 @@
 - **Works with your controllers**: Zwift Click / Play / Ride, Elite Sterzo and Rizer, Shimano Di2, SRAM AXS, Wahoo KICKR Bike, CYCPLUS, ThinkRider, Bluetooth remotes, gamepads, volume keys…
 - **Works with your apps**: MyWhoosh (Link), Rouvy, TPV, Biketerra and any app with keyboard shortcuts (your phone becomes a Bluetooth keyboard), OpenBikeControl over Wi-Fi.
 - **Virtual gears for Zwift and trainers without shifting**: ShiftLink sits between the trainer and the app (Bluetooth FTMS or Wi-Fi DIRCON), with drivetrains from 1 to 30 gears and named profiles.
+- **Android TV remote**: pair an NVIDIA Shield, Chromecast with Google TV or Android TV over Wi-Fi, and your controller's buttons drive it (arrows, OK, back, home, play/pause, volume) while ShiftLink handles the gears.
 - **Training**: structured workouts (import .erg, .mrc, .fit, .zwo), ERG mode, ride recording to .fit, upload to Garmin Connect and Intervals.icu, heart-rate strap, KICKR Headwind fan.
 - **Simple**: setup wizard, "Not working?" diagnostics, 9 languages (EN, FR, DE, ES, IT, PL, NL, PT, ZH), no account, no tracking.
 
@@ -54,6 +55,16 @@ virtual gears. ShiftLink reads the controller's buttons and sends "gear + / −"
 
 In keyboard mode, the phone presents itself as a Bluetooth keyboard (HID profile,
 Android 9 or later) to the computer or tablet running the app.
+
+### Android TV remote
+
+When the app runs on an Android TV box (NVIDIA Shield, Chromecast with Google TV,
+Android TV sets), ShiftLink can also act as its remote over Wi-Fi, alongside any
+of the modes above. In **Devices > TV remote**, pick the TV (found on the network,
+or by IP address) and type the 6-character code it shows. Then give the "TV"
+actions (up, down, left, right, OK, back, home, play/pause, volume) to your
+controller's buttons. ShiftLink speaks the Android TV Remote v2 protocol (TLS,
+ports 6467 for pairing and 6466 for keys), like the Google TV app on a phone.
 
 ## Installing the APK
 

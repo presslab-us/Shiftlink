@@ -1795,4 +1795,80 @@ const Map<String, String> pl = {
   'Home trainer pris par une autre appli : après 3 essais, ShiftLink le dit et réessaie toutes les 30 s au lieu de 5 s.':
       'Trenażer zajęty przez inną aplikację: po 3 próbach ShiftLink to zgłasza i ponawia co 30 s zamiast co 5 s.',
   '{0} {1} v': '{0} {1}-rzędowa',
+  'Android TV':
+      'Android TV',
+  'TV : haut':
+      'TV: w górę',
+  'TV : bas':
+      'TV: w dół',
+  'TV : gauche':
+      'TV: w lewo',
+  'TV : droite':
+      'TV: w prawo',
+  'TV : OK':
+      'TV: OK',
+  'TV : retour':
+      'TV: wstecz',
+  'TV : accueil':
+      'TV: ekran główny',
+  'TV : lecture / pause':
+      'TV: odtwarzaj / pauza',
+  'TV : volume +':
+      'TV: głośniej',
+  'TV : volume −':
+      'TV: ciszej',
+  'La TV a refusé l’appairage. Réessaie.':
+      'Telewizor odrzucił parowanie. Spróbuj ponownie.',
+  'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
+      'Nie można połączyć się z telewizorem. Musi być włączony i w tej samej sieci Wi-Fi.',
+  'L’appairage a expiré. Recommence.':
+      'Parowanie wygasło. Zacznij od nowa.',
+  'Ce n’est pas le bon code. Regarde bien l’écran de la TV.':
+      'To nie jest właściwy kod. Przyjrzyj się ekranowi telewizora.',
+  'La TV a refusé le code. Recommence l’appairage.':
+      'Telewizor odrzucił kod. Rozpocznij parowanie od nowa.',
+  'Télécommande TV':
+      'Pilot TV',
+  'Piloter une Android TV':
+      'Steruj Android TV',
+  'NVIDIA Shield, Google TV… : tes boutons servent de télécommande, en Wi-Fi':
+      'NVIDIA Shield, Google TV…: twoje przyciski działają jak pilot, przez Wi-Fi',
+  'Reliée. Choisis les actions « TV » dans les boutons de ta manette.':
+      'Połączono. Wybierz akcje „TV” w przyciskach kontrolera.',
+  'Connexion… La TV doit être allumée, sur le même Wi-Fi.':
+      'Łączenie… Telewizor musi być włączony i w tej samej sieci Wi-Fi.',
+  'Oublier cette TV':
+      'Zapomnij ten telewizor',
+  'Allume la TV. Le téléphone et la TV doivent être sur le même Wi-Fi.':
+      'Włącz telewizor. Telefon i telewizor muszą być w tej samej sieci Wi-Fi.',
+  'Entrer l’adresse IP de la TV':
+      'Wpisz adres IP telewizora',
+  'Sur la TV : Paramètres › Réseau et Internet':
+      'Na telewizorze: Ustawienia › Sieć i internet',
+  'Adresse IP de la TV':
+      'Adres IP telewizora',
+  'Appairée avec {0}':
+      'Sparowano z {0}',
+  'Code affiché sur la TV':
+      'Kod wyświetlany na telewizorze',
+  'Tape les 6 caractères affichés sur {0}.':
+      'Wpisz 6 znaków wyświetlanych na {0}.',
+  'Télécommande Android TV : appaire ta NVIDIA Shield ou ta Google TV dans Appareils, puis donne des actions « TV » (flèches, OK, retour, accueil, lecture, volume) aux boutons de ta manette.':
+      'Pilot Android TV: sparuj NVIDIA Shield lub Google TV w zakładce Urządzenia, a potem przypisz akcje „TV” (strzałki, OK, wstecz, ekran główny, odtwarzanie, głośność) przyciskom kontrolera.',
+  'ERG : cible 1':
+      'ERG: cel 1',
+  'ERG : cible 2':
+      'ERG: cel 2',
+  'Cibles ERG':
+      'Cele ERG',
+  'Mets « ERG : cible 1 » ou « ERG : cible 2 » sur un bouton : un appui passe le trainer à ces watts, depuis la SIM ou un ERG sans appli. Pratique pour un sprint ou une récup.':
+      'Przypisz „ERG: cel 1” lub „ERG: cel 2” do przycisku: jedno naciśnięcie ustawia trenażer na te waty, z trybu SIM lub ERG bez aplikacji. Przydatne do sprintu lub regeneracji.',
+  'Cible 1 (W)': 'Cel 1 (W)',
+  'Cible 2 (W)': 'Cel 2 (W)',
+  'ERG, {0} watts':
+      'ERG, {0} watów',
+  'Actions « ERG : cible 1 » et « ERG : cible 2 » : un appui met le trainer à tes watts (sprint, récup). Règle-les dans Vitesses virtuelles › Réglages avancés.':
+      'Akcje „ERG: cel 1” i „ERG: cel 2”: jedno naciśnięcie ustawia trenażer na twoje waty (sprint, regeneracja). Ustaw je w Wirtualne biegi › Ustawienia zaawansowane.',
+  'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
+      'Przytrzymany przycisk, który powtarza (biegi, intensywność), zatrzymuje się po 15 s, jeśli zgubi się jego zwolnienie.',
 };
