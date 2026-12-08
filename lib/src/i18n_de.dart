@@ -1813,6 +1813,8 @@ const Map<String, String> de = {
       'TV: Lauter',
   'TV : volume −':
       'TV: Leiser',
+  'TV : pouvoir':
+      'TV: Leistung',
   'La TV a refusé l’appairage. Réessaie.':
       'Der Fernseher hat die Kopplung abgelehnt. Versuche es erneut.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1867,4 +1869,6 @@ const Map<String, String> de = {
       'Aktionen „ERG: Ziel 1“ und „ERG: Ziel 2“: Ein Druck setzt den Rollentrainer auf deine Watt (Sprint, Erholung). Einstellen unter Virtuelle Gänge › Erweiterte Einstellungen.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'Eine gehaltene Taste, die wiederholt (Gänge, Intensität), stoppt nach 15 s, wenn ihr Loslassen verloren geht.',
+  'Télécommande Android TV : ajouter une action pour pouvier.':
+      'Android TV-Fernbedienung: Aktion zum Ein-/Ausschalten hinzufügen.',
 };

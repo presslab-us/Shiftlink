@@ -1817,6 +1817,8 @@ const Map<String, String> pl = {
       'TV: głośniej',
   'TV : volume −':
       'TV: ciszej',
+  'TV : pouvoir':
+      'TV: moc',
   'La TV a refusé l’appairage. Réessaie.':
       'Telewizor odrzucił parowanie. Spróbuj ponownie.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1871,4 +1873,6 @@ const Map<String, String> pl = {
       'Akcje „ERG: cel 1” i „ERG: cel 2”: jedno naciśnięcie ustawia trenażer na twoje waty (sprint, regeneracja). Ustaw je w Wirtualne biegi › Ustawienia zaawansowane.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'Przytrzymany przycisk, który powtarza (biegi, intensywność), zatrzymuje się po 15 s, jeśli zgubi się jego zwolnienie.',
+  'Télécommande Android TV : ajouter une action pour pouvier.':
+      'Pilot do telewizora z systemem Android: dodaj akcję zasilania.',
 };

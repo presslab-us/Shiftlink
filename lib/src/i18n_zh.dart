@@ -1538,6 +1538,8 @@ const Map<String, String> zh = {
       '电视：音量 +',
   'TV : volume −':
       '电视：音量 −',
+  'TV : pouvoir':
+      '电视：力量',
   'La TV a refusé l’appairage. Réessaie.':
       '电视拒绝了配对。请重试。',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1592,4 +1594,6 @@ const Map<String, String> zh = {
       '“ERG：目标 1”和“ERG：目标 2”动作：按一下，骑行台就切到你的功率（冲刺、恢复）。在 虚拟挡位 › 高级设置 中设置。',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       '按住后会重复的按键（挡位、强度），如果松开信号丢失，15 秒后会自动停止。',
+  'Télécommande Android TV : ajouter une action pour pouvier.':
+      'Android TV 遥控器：添加电源操作。',
 };

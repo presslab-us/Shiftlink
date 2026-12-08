@@ -71,6 +71,7 @@ enum ShiftAction {
   tvPlayPause('TV : lecture / pause', Icons.play_arrow, ActionGroup.tv),
   tvVolumeUp('TV : volume +', Icons.volume_up, ActionGroup.tv, repeat: true),
   tvVolumeDown('TV : volume −', Icons.volume_down, ActionGroup.tv, repeat: true),
+  tvPower('TV : pouvoir', Icons.power_settings_new, ActionGroup.tv),
   phoneBack('Retour Android', Icons.arrow_back, ActionGroup.phone),
   phoneHome('Écran d’accueil', Icons.home_outlined, ActionGroup.phone),
   phoneRecents('Applis récentes', Icons.layers_outlined, ActionGroup.phone),

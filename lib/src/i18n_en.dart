@@ -1796,6 +1796,8 @@ const Map<String, String> en = {
       'TV: volume +',
   'TV : volume −':
       'TV: volume −',
+  'TV : pouvoir':
+      'TV: power',
   'La TV a refusé l’appairage. Réessaie.':
       'The TV refused pairing. Try again.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1850,4 +1852,6 @@ const Map<String, String> en = {
       '“ERG: target 1” and “ERG: target 2” actions: one press sets the trainer to your watts (sprint, recovery). Set them in Virtual gears › Advanced settings.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'A held button that repeats (gears, intensity) stops after 15 s if its release gets lost.',
+  'Télécommande Android TV : ajouter une action pour pouvier.':
+      'Android TV remote: add an action for power control.',
 };

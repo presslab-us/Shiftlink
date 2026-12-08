@@ -7,6 +7,15 @@ import '../net/update_check.dart';
 /// Nouveautés par version, la plus récente en premier.
 List<(String, List<(IconData, String)>)> whatsNew() => [
   (
+    '2.28',
+    [
+      (
+        Icons.timer_off_rounded,
+        tr('Télécommande Android TV : ajouter une action pour pouvier.'),
+      ),
+    ],
+  ),
+  (
     '2.27',
     [
       (

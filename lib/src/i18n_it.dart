@@ -1819,6 +1819,8 @@ const Map<String, String> it = {
       'TV: volume +',
   'TV : volume −':
       'TV: volume −',
+  'TV : pouvoir':
+      'TV: potere',
   'La TV a refusé l’appairage. Réessaie.':
       'La TV ha rifiutato l’abbinamento. Riprova.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1873,4 +1875,6 @@ const Map<String, String> it = {
       'Azioni «ERG: obiettivo 1» e «ERG: obiettivo 2»: una pressione porta il rullo ai tuoi watt (sprint, recupero). Impostale in Rapporti virtuali › Impostazioni avanzate.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'Un tasto tenuto premuto che ripete (rapporti, intensità) si ferma dopo 15 s se il rilascio va perso.',
+  'Télécommande Android TV : ajouter une action pour pouvier.':
+      'Telecomando Android TV: aggiungere un'azione per l'accensione.',
 };
