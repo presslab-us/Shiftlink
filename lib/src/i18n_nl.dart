@@ -1805,8 +1805,8 @@ const Map<String, String> nl = {
       'TV: volume +',
   'TV : volume −':
       'TV: volume −',
-  'TV : pouvoir':
-      'TV: stroom',
+  'TV : marche / arrêt':
+      'TV: aan / uit',
   'La TV a refusé l’appairage. Réessaie.':
       'De tv heeft het koppelen geweigerd. Probeer het opnieuw.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1861,6 +1861,6 @@ const Map<String, String> nl = {
       'Acties „ERG: doel 1” en „ERG: doel 2”: één druk zet de trainer op jouw watts (sprint, herstel). Stel ze in bij Virtuele versnellingen › Geavanceerde instellingen.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'Een ingedrukte knop die herhaalt (versnellingen, intensiteit) stopt na 15 s als het loslaten verloren gaat.',
-  'Télécommande Android TV : ajouter une action pour pouvier.':
-      'Android TV-afstandsbediening: voeg een actie toe voor het inschakelen.',
+  'Télécommande Android TV : nouvelle action « TV : marche / arrêt » pour allumer ou mettre en veille la TV depuis la manette (par exemple sur un appui long).':
+      'Android TV-afstandsbediening: nieuwe actie “TV: aan / uit” om de tv vanaf je controller aan te zetten of in slaap te brengen (bijvoorbeeld met lang indrukken).',
 };

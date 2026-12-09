@@ -1801,8 +1801,8 @@ const Map<String, String> pt = {
       'TV: volume +',
   'TV : volume −':
       'TV: volume −',
-  'TV : pouvoir':
-      'TV: poder',
+  'TV : marche / arrêt':
+      'TV: ligar / desligar',
   'La TV a refusé l’appairage. Réessaie.':
       'A TV recusou o emparelhamento. Tenta de novo.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1857,6 +1857,6 @@ const Map<String, String> pt = {
       'Ações “ERG: alvo 1” e “ERG: alvo 2”: um toque põe o rolo nos seus watts (sprint, recuperação). Ajuste-as em Marchas virtuais › Ajustes avançados.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'Um botão mantido que repete (marchas, intensidade) para após 15 s se a sua liberação se perder.',
-  'Télécommande Android TV : ajouter une action pour pouvier.':
-      'Comando Android TV: adicione uma ação para ligar/desligar.',
+  'Télécommande Android TV : nouvelle action « TV : marche / arrêt » pour allumer ou mettre en veille la TV depuis la manette (par exemple sur un appui long).':
+      'Comando Android TV: nova ação «TV: ligar / desligar» para ligar a TV ou pô-la em repouso a partir do comando (por exemplo com um toque longo).',
 };

@@ -10,8 +10,8 @@ List<(String, List<(IconData, String)>)> whatsNew() => [
     '2.28',
     [
       (
-        Icons.timer_off_rounded,
-        tr('Télécommande Android TV : ajouter une action pour pouvier.'),
+        Icons.power_settings_new_rounded,
+        tr('Télécommande Android TV : nouvelle action « TV : marche / arrêt » pour allumer ou mettre en veille la TV depuis la manette (par exemple sur un appui long).'),
       ),
     ],
   ),

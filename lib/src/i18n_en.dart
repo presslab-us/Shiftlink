@@ -1796,7 +1796,7 @@ const Map<String, String> en = {
       'TV: volume +',
   'TV : volume −':
       'TV: volume −',
-  'TV : pouvoir':
+  'TV : marche / arrêt':
       'TV: power',
   'La TV a refusé l’appairage. Réessaie.':
       'The TV refused pairing. Try again.',
@@ -1852,6 +1852,6 @@ const Map<String, String> en = {
       '“ERG: target 1” and “ERG: target 2” actions: one press sets the trainer to your watts (sprint, recovery). Set them in Virtual gears › Advanced settings.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'A held button that repeats (gears, intensity) stops after 15 s if its release gets lost.',
-  'Télécommande Android TV : ajouter une action pour pouvier.':
-      'Android TV remote: add an action for power control.',
+  'Télécommande Android TV : nouvelle action « TV : marche / arrêt » pour allumer ou mettre en veille la TV depuis la manette (par exemple sur un appui long).':
+      'Android TV remote: new “TV: power” action to turn the TV on or put it to sleep from the controller (for example on a long press).',
 };
