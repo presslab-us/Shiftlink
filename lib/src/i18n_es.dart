@@ -1820,6 +1820,8 @@ const Map<String, String> es = {
       'TV: volumen +',
   'TV : volume −':
       'TV: volumen −',
+  'TV : marche / arrêt':
+      'TV: encender / apagar',
   'La TV a refusé l’appairage. Réessaie.':
       'La TV rechazó la vinculación. Inténtalo de nuevo.',
   'Impossible de joindre la TV. Elle doit être allumée, sur le même Wi-Fi.':
@@ -1874,4 +1876,6 @@ const Map<String, String> es = {
       'Acciones «ERG: objetivo 1» y «ERG: objetivo 2»: una pulsación pone el rodillo a tus vatios (sprint, recuperación). Ajústalas en Marchas virtuales › Ajustes avanzados.',
   'Un bouton tenu qui répète (vitesses, intensité) s’arrête après 15 s si son relâchement se perd.':
       'Un botón mantenido que repite (marchas, intensidad) se detiene tras 15 s si se pierde su liberación.',
+  'Télécommande Android TV : nouvelle action « TV : marche / arrêt » pour allumer ou mettre en veille la TV depuis la manette (par exemple sur un appui long).':
+      'Mando de Android TV: nueva acción «TV: encender / apagar» para encender la TV o ponerla en reposo desde el mando (por ejemplo con una pulsación larga).',
 };

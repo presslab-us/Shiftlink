@@ -116,7 +116,7 @@ void main() {
     await tester.runAsync(app.init);
     expect(app.supportedActions.where((a) => a.isTv), isEmpty);
     await app.prefs!.setString('tv.host', '192.168.1.20');
-    expect(app.supportedActions.where((a) => a.isTv), hasLength(10));
+    expect(app.supportedActions.where((a) => a.isTv), hasLength(11));
     expect(app.perform(ShiftAction.tvSelect), isFalse);
   });
 

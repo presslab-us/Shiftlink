@@ -2466,7 +2466,8 @@ class AppState extends ChangeNotifier {
       ShiftAction.tvHome => TvKey.home,
       ShiftAction.tvPlayPause => TvKey.playPause,
       ShiftAction.tvVolumeUp => TvKey.volumeUp,
-      _ => TvKey.volumeDown,
+      ShiftAction.tvVolumeDown => TvKey.volumeDown,
+      _ => TvKey.power,
     };
     final ok = tv.press(key);
     if (!ok) log('« ${a.label} » : la télécommande TV n’est pas reliée');

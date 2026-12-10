@@ -7,6 +7,15 @@ import '../net/update_check.dart';
 /// Nouveautés par version, la plus récente en premier.
 List<(String, List<(IconData, String)>)> whatsNew() => [
   (
+    '2.28',
+    [
+      (
+        Icons.power_settings_new_rounded,
+        tr('Télécommande Android TV : nouvelle action « TV : marche / arrêt » pour allumer ou mettre en veille la TV depuis la manette (par exemple sur un appui long).'),
+      ),
+    ],
+  ),
+  (
     '2.27',
     [
       (

@@ -37,6 +37,7 @@ class TvKey {
   static const center = 23;
   static const volumeUp = 24;
   static const volumeDown = 25;
+  static const power = 26;
   static const menu = 82;
   static const playPause = 85;
   static const next = 87;
